@@ -16,7 +16,7 @@
 
   <style>
     /* =====================================================
-       FORAGE SPECIES DIRECTORY & USU-STYLE SPECIES PROFILE
+       FORAGE SPECIES DIRECTORY & FORAGLAB SPECIES PROFILE
        Scoped under .fs-page to harmonize with UW ForAgLab
        ===================================================== */
     .fs-page {
@@ -218,7 +218,7 @@
     }
 
     /* =====================================================
-       USU-STYLE INDIVIDUAL SPECIES FACT SHEET VIEW
+       FORAGLAB INDIVIDUAL SPECIES FACT SHEET VIEW
        ===================================================== */
     .fs-breadcrumb {
       display: flex;
@@ -265,8 +265,8 @@
       background: var(--fs-gold-soft);
     }
 
-    /* Two-column USU fact-sheet layout:
-       Left = structured botanical & agronomic sections
+    /* Two-column ForAgLab species profile layout:
+       Left = structured species information
        Right = taxonomy summary card + image gallery */
     .fs-sheet-grid {
       display: grid;
@@ -275,7 +275,7 @@
       align-items: start;
     }
 
-    /* Taxonomy Table at Top of Profile (matches USU header rows) */
+    /* Taxonomy Table at Top of Profile  */
     .fs-taxonomy-box {
       margin-bottom: 28px;
       border: 1px solid var(--fs-line);
@@ -482,7 +482,7 @@
         <h1>Forage Species</h1>
         <p class="fs-lead">
           Explore cool-season perennial grasses, warm-season perennial grasses, and forage legumes.
-          Click any species name to view its botanical description, ecological adaptations, and management guide.
+          Click any species name to view its characteristics, adaptation, and establishment information.
         </p>
       </header>
 
@@ -515,7 +515,7 @@
     </div>
 
     <!-- ==========================================
-         VIEW 2: USU-STYLE INDIVIDUAL SPECIES PROFILE
+         VIEW 2: FORAGLAB INDIVIDUAL SPECIES PROFILE
          ========================================== -->
     <article id="fs-profile" hidden>
       <div class="fs-breadcrumb">
@@ -529,67 +529,32 @@
       </header>
 
       <div class="fs-sheet-grid">
-        <!-- Left Column: USU-Style Structured Text Sections -->
+        <!-- Left Column: ForAgLab Structured Text Sections -->
         <div class="fs-sheet-main">
-          <!-- Nomenclature / Taxonomy Header Box -->
-          <div class="fs-taxonomy-box">
-            <div class="fs-tax-row">
-              <div class="fs-tax-label">Common Name(s):</div>
-              <div id="fs-common-names" class="fs-tax-val"></div>
-            </div>
-            <div class="fs-tax-row">
-              <div class="fs-tax-label">Scientific Name:</div>
-              <div id="fs-scientific-name" class="fs-tax-val"></div>
-            </div>
-            <div class="fs-tax-row">
-              <div class="fs-tax-label">Scientific Name Synonyms:</div>
-              <div id="fs-synonyms" class="fs-tax-val"></div>
-            </div>
-            <div class="fs-tax-row">
-              <div class="fs-tax-label">USDA Symbol:</div>
-              <div id="fs-symbol" class="fs-tax-val"></div>
-            </div>
-          </div>
-
-          <!-- Section 1: Description -->
+          <p class="fs-field"><em id="fs-scientific-name"></em> <span id="fs-authority"></span></p>
+            <p class="fs-field"><strong>Life Span:</strong> <span id="fs-lifespan"></span></p>
+            <p class="fs-field"><strong>Origin:</strong> <span id="fs-origin"></span></p>
+            <p class="fs-field"><strong>Season:</strong> <span id="fs-season"></span></p>
           <section class="fs-section-block">
-            <h2>Description</h2>
-            <div class="fs-quick-pills">
-              <span class="fs-pill">Life Span: <span id="fs-lifespan"></span></span>
-              <span class="fs-pill">Season: <span id="fs-season"></span></span>
-            </div>
-            <p class="fs-field">
-              <strong>Growth Characteristics:</strong>
-              <span id="fs-growth"></span>
-            </p>
-            <p class="fs-field">
-              <strong id="fs-flower-label">Seedhead / Inflorescence:</strong>
-              <span id="fs-seedhead"></span>
-            </p>
-            <p class="fs-field">
-              <strong>Leaves &amp; Stems:</strong>
-              <span id="fs-leaves"></span>
-            </p>
+            <h2>Characteristics</h2>
+            <p id="fs-characteristics" class="fs-field"></p>
           </section>
-
-          <!-- Section 2: Ecological Adaptations -->
           <section class="fs-section-block">
-            <h2>Ecological Adaptations</h2>
-            <p id="fs-ecology" class="fs-field"></p>
-            <p class="fs-field">
-              <strong>Soils:</strong>
-              <span id="fs-soils"></span>
-            </p>
-            <p class="fs-field">
-              <strong>Associated Species:</strong>
-              <span id="fs-associated"></span>
-            </p>
+            <h2>Adaptation</h2>
+            <p class="fs-field"><strong>Soil:</strong> <span id="fs-soil"></span></p>
+            <p class="fs-field"><strong>Precipitation Zone/Range:</strong> <span id="fs-precipitation"></span></p>
+            <p class="fs-field"><strong>Temperature:</strong> <span id="fs-temperature"></span></p>
+            <p class="fs-field"><strong>pH: Alkalinity/Salinity:</strong> <span id="fs-ph"></span></p>
+            <p class="fs-field"><strong>Forage Value:</strong> <span id="fs-forageValue"></span></p>
+            <p class="fs-field"><strong>Ideal Season of Use:</strong> <span id="fs-idealUse"></span></p>
+            <p class="fs-field"><strong>Known Toxicities:</strong> <span id="fs-toxicities"></span></p>
           </section>
-
-          <!-- Section 3: Uses and Management -->
           <section class="fs-section-block">
-            <h2>Uses and Management</h2>
-            <p id="fs-management" class="fs-field"></p>
+            <h2>Establishment</h2>
+            <p class="fs-field"><strong>Season:</strong> <span id="fs-establishmentSeason"></span></p>
+            <p class="fs-field"><strong>Rate: Drill/Broadcast:</strong> <span id="fs-rate"></span></p>
+            <p class="fs-field"><strong>Depth:</strong> <span id="fs-depth"></span></p>
+            <p class="fs-field"><strong>Methods:</strong> <span id="fs-methods"></span></p>
           </section>
         </div>
 
@@ -680,41 +645,33 @@
     ];
 
     /* =====================================================
-       2. USU-STYLE SPECIES PROFILES DATABASE
+       2. FORAGLAB SPECIES PROFILES DATABASE
        Copy the "Smooth Bromegrass" block below for each species
        as you write its description. Any species not yet added
        automatically displays clean placeholder fields.
        ===================================================== */
     const speciesProfiles = {
       "Smooth Bromegrass": {
-        commonNames: "Smooth Bromegrass, Smooth Brome, Hungarian Brome",
-        scientificName: "Bromus inermis Leyss.",
-        synonyms: "Bromopsis inermis (Leyss.) Holub",
-        symbol: "BRIN2",
-        lifespan: "Perennial",
-        season: "Cool-season",
-        growthCharacteristics:
-          "An erect, leafy, long-lived perennial grass growing 1.5 to 3.5 feet tall. Strongly rhizomatous and commonly forms a dense sod. Initiates growth early in spring, flowers from May to July, and reproduces by seeds, tillers, and creeping rhizomes. Will regrow in autumn when soil moisture is adequate.",
-        seedhead:
-          "Compact to open panicle, 4 to 8 inches long, with branches arranged in whorls; spikelets are 0.75 to 1 inch long, slender, turning purplish-brown at maturity, containing 5 to 10 florets; lemmas are awnless or occasionally short awn-tipped.",
-        leaves:
-          "Leaf blades are flat, smooth (glabrous) to slightly pubescent, 8 to 15 inches long and 0.25 to 0.5 inch wide, frequently featuring a characteristic 'W' or 'M' watermark constriction across the blade. Sheaths are closed except near the collar; ligules are short (up to 1/8 inch), rounded, and membranous; auricles are absent.",
-        ecologicalAdaptations:
-          "Introduced from Eurasia and widely adapted across Wyoming and the Intermountain West at elevations from 3,500 to 10,000+ feet. Performs well under irrigation and on dryland sites receiving at least 15–16 inches of annual precipitation. Very winter-hardy and drought-persistent once established, though it does not tolerate prolonged flooding or high water tables.",
-        soils:
-          "Best adapted to fertile, deep, well-drained sandy loam to clay loam soils. Tolerates mildly alkaline conditions and low-to-moderate salinity.",
-        associatedSpecies:
-          "Commonly seeded in mixtures with alfalfa, sainfoin, cicer milkvetch, intermediate wheatgrass, or orchardgrass.",
-        usesAndManagement:
-          "Highly palatable forage for cattle, sheep, horses, and wildlife during spring and early summer. Forage nutritive value and palatability decline rapidly after heading, so hay harvests should target late boot to early heading. Because aggressive rhizomes cause stands to become 'sod-bound' and nitrogen-deficient after 3–4 years, regular nitrogen fertilization or interseeding with an adapted legume (such as alfalfa or sainfoin) is recommended to maintain yield.",
-        wyomingNote:
-          "In Wyoming hay and pasture systems, Smooth Bromegrass is valued for extreme winter survival and sod resilience, whereas Meadow Bromegrass is often preferred under irrigation where faster regrowth and less sod-binding are desired.",
-        photos: [
-          // Add your image paths here when ready, e.g.:
-          // { src: "images/species/smooth-brome-1.jpg", caption: "Smooth bromegrass panicle and foliage." }
-        ]
+            "scientificName": "Bromus inermis",
+            "authority": "Leyss.",
+            "lifespan": "Perennial",
+            "origin": "Introduced; native to Europe and western Asia",
+            "season": "Cool",
+            "characteristics": "Smooth Brome is a tall, long-lived perennial rhizomatous grass that forms a dense sod. It has an open panicle with short-awned or awnless spikelets and broad, leafy blades. It has excellent stand persistence and fills in gaps easily, making it useful for hay, pasture, erosion control, and weed suppression. It is a highly palatable forage option and nutritious during its early vegetative growth, making it valuable for spring grazing and hay production. However, forage quality and palatability decline rapidly after flowering. Smooth brome can be very competitive due to its vigorous rhizomes, which can be an advantage for establishing a productive stand, but can be a disadvantage when trying to obtain a diverse mixture of forage species. Additionally, it has limited summer production compared to other pasture grasses unless adequate moisture is maintained.",
+            "soil": "Best adapted to fertile, deep, loamy soils; also performs on stony loams. It is not tolerant of prolonged flooding.",
+            "precipitation": "Best production generally requires about 16 in. or more annual precipitation, or equivalent supplemental irrigation. It can be used on lower-rainfall sites with irrigation.",
+            "temperature": "Cold hardy and adapted over a broad Intermountain elevation range (about 3,000–12,000 ft in the USU range-plant guide). Summer heat can reduce regrowth, especially under dry conditions.",
+            "ph": "Mildly alkaline and moderately salt tolerant.",
+            "forageValue": "Excellent for all classes of domestic livestock and wildlife.",
+            "idealUse": "Best used during spring vegetative growth through early heading/inflorescence development. Quality declines rapidly after heading. Fall regrowth can provide valuable late-season grazing where moisture is adequate. Avoid prolonged close grazing that produces sod bound stands.",
+            "toxicities": "No known toxicity.",
+            "establishmentSeason": "Spring or late summer/early fall; late-fall dormant seeding is also used where the objective is to delay germination until spring.",
+            "rate": "About 5–10 lb/ac when seeded in a mixture; about 15 lb/ac when seeded alone.",
+            "depth": "1/4–3/4 in.",
+            "methods": "Use a firm, weed-free seedbed and drill. Broadcast seeding is also an option but make sure to increase seeding rate and follow with a cultipacker.",
+            "photos": []
       }
-    };
+};
 
     /* =====================================================
        3. ROUTING & RENDERING LOGIC
@@ -741,7 +698,7 @@
     const selectedSlug = new URLSearchParams(window.location.search).get("species");
 
     if (selectedSlug) {
-      /* ── Render USU-Style Individual Species Page ── */
+      /* ── Render ForAgLab Individual Species Page ── */
       document.getElementById("fs-directory").hidden = true;
       document.getElementById("fs-profile").hidden = false;
 
@@ -757,33 +714,24 @@
         document.getElementById("fs-profile-category").textContent = item.category;
         document.getElementById("fs-profile-title").textContent = item.name;
 
-        document.getElementById("fs-common-names").textContent = data.commonNames || item.name;
-        document.getElementById("fs-scientific-name").innerHTML = data.scientificName
-          ? "<em>" + data.scientificName + "</em>"
-          : "<em>To be added</em>";
-        document.getElementById("fs-synonyms").textContent = data.synonyms || "None listed / To be added";
-        document.getElementById("fs-symbol").textContent = data.symbol || "—";
-
-        document.getElementById("fs-lifespan").textContent = data.lifespan || "Perennial";
-        document.getElementById("fs-season").textContent = data.season || item.defaultSeason;
-
-        document.getElementById("fs-flower-label").textContent =
-          item.groupId === "legumes" ? "Flowers & Pods:" : "Seedhead:";
-
-        document.getElementById("fs-growth").textContent = data.growthCharacteristics || pendingText;
-        document.getElementById("fs-seedhead").textContent = data.seedhead || pendingText;
-        document.getElementById("fs-leaves").textContent = data.leaves || pendingText;
-
-        document.getElementById("fs-ecology").textContent = data.ecologicalAdaptations || pendingText;
-        document.getElementById("fs-soils").textContent = data.soils || pendingText;
-        document.getElementById("fs-associated").textContent = data.associatedSpecies || pendingText;
-        document.getElementById("fs-management").textContent = data.usesAndManagement || pendingText;
-
-        document.getElementById("fs-wyoming-note").textContent =
-          data.wyomingNote ||
-          "Wyoming variety trial data, seeding rate recommendations, and local adaptation notes for " +
-            item.name +
-            " will be added here.";
+        document.getElementById("fs-scientific-name").textContent = data["scientificName"] || "To be added";
+        document.getElementById("fs-authority").textContent = data["authority"] || "To be added";
+        document.getElementById("fs-lifespan").textContent = data["lifespan"] || "To be added";
+        document.getElementById("fs-origin").textContent = data["origin"] || "To be added";
+        document.getElementById("fs-season").textContent = data["season"] || "To be added";
+        document.getElementById("fs-characteristics").textContent = data["characteristics"] || "To be added";
+        document.getElementById("fs-soil").textContent = data["soil"] || "To be added";
+        document.getElementById("fs-precipitation").textContent = data["precipitation"] || "To be added";
+        document.getElementById("fs-temperature").textContent = data["temperature"] || "To be added";
+        document.getElementById("fs-ph").textContent = data["ph"] || "To be added";
+        document.getElementById("fs-forageValue").textContent = data["forageValue"] || "To be added";
+        document.getElementById("fs-idealUse").textContent = data["idealUse"] || "To be added";
+        document.getElementById("fs-toxicities").textContent = data["toxicities"] || "To be added";
+        document.getElementById("fs-establishmentSeason").textContent = data["establishmentSeason"] || "To be added";
+        document.getElementById("fs-rate").textContent = data["rate"] || "To be added";
+        document.getElementById("fs-depth").textContent = data["depth"] || "To be added";
+        document.getElementById("fs-methods").textContent = data["methods"] || "To be added";
+        document.getElementById("fs-wyoming-note").textContent = "Species information will be reviewed and updated as profiles are developed.";
 
         const photoContainer = document.getElementById("fs-photo-container");
         if (data.photos && data.photos.length > 0) {
