@@ -238,7 +238,7 @@
     }
 
     .fs-scientific-title {
-      font-style: italic;
+      font-style: normal;
       color: var(--fs-muted);
       font-size: clamp(1.1rem, 2vw, 1.4rem);
       margin: 6px 0 16px;
@@ -569,6 +569,24 @@
     /*
      * FORAGE GROUPS (25 Species with Descriptions)
      */
+    // Italicize genus and species (and infraspecific epithet); authority stays upright.
+    function renderScientificName(element, fullName) {
+      element.textContent = "";
+      const match = fullName.match(/^([A-Z][a-z]+)\s+([a-z][a-z-]+)(?:\s+(ssp\.|subsp\.|var\.|f\.)\s+([a-z][a-z-]+))?\s*(.*)$/);
+      if (!match) { element.textContent = fullName; return; }
+      const italic = function(text) {
+        const em = document.createElement("i");
+        em.textContent = text;
+        return em;
+      };
+      element.appendChild(italic(match[1] + " " + match[2]));
+      if (match[3]) {
+        element.appendChild(document.createTextNode(" " + match[3] + " "));
+        element.appendChild(italic(match[4]));
+      }
+      if (match[5]) element.appendChild(document.createTextNode(" " + match[5]));
+    }
+
     const forageGroups = [
       {
             "id": "cool-season-grasses",
@@ -1137,7 +1155,7 @@
         document.getElementById("fs-profile-category").textContent = species.category;
 
         if (data) {
-          document.getElementById("fs-profile-scientific").textContent = data.scientificName || "";
+          renderScientificName(document.getElementById("fs-profile-scientific"), data.scientificName || "");
 
           // Image filenames: lowercase species name, no spaces, followed by -1/-2.jpg.
           // Keep any punctuation already present in the species name.
