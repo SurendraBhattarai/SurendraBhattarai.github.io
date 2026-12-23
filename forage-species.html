@@ -1,1 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <title>Forage Species | ForAgLab | University of Wyoming</title>
+
+  <meta
+    name="description"
+    content="Explore forage grasses and legumes with the Forage Agronomy Lab at the University of Wyoming."
+  >
+
+  <!-- Existing website styles -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* Page-specific styles: scoped to avoid changing other pages. */
+    .fs-page {
+      --fs-brown: #492f24;
+      --fs-gold: #ffc425;
+      --fs-paper: #faf8f2;
+      --fs-line: #ded8cb;
+      --fs-muted: #625b51;
+
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+      color: #29251f;
+    }
+
+    .fs-page 
+[hidden] {
+      display: none !important;
+    }
+
+    .fs-page *,
+    .fs-page *::before,
+    .fs-page *::after {
+      box-sizing: border-box;
+    }
+
+    .fs-intro {
+      border-top: 6px solid var(--fs-gold);
+      padding: 30px 0;
+      margin-bottom: 22px;
+    }
+
+    .fs-eyebrow {
+      margin: 0 0 12px;
+      color: var(--fs-brown);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .fs-page h1 {
+      margin: 0 0 18px;
+      color: var(--fs-brown);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1.08;
+    }
+
+    .fs-lead {
+      max-width: 720px;
+      margin: 0;
+      color: var(--fs-muted);
+      font-size: 1.1rem;
+      line-height: 1.75;
+    }
+
+    .fs-tools {
+      padding: 24px;
+      margin-bottom: 36px;
+      border: 1px solid var(--fs-line);
+      background: var(--fs-paper);
+    }
+
+    .fs-tools label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .fs-tools input {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 1px solid #978b78;
+      border-radius: 0;
+      background: #fff;
+      color: #29251f;
+      font: inherit;
+    }
+
+    .fs-shortcuts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin-top: 18px;
+    }
+
+    .fs-page a {
+      color: var(--fs-brown);
+      text-underline-offset: 4px;
+    }
+
+    .fs-page a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    .fs-page a:focus-visible,
+    .fs-page input:focus-visible {
+      outline: 3px solid var(--fs-brown);
+      outline-offset: 4px;
+    }
+
+    .fs-count {
+      margin: 0 0 28px;
+      color: var(--fs-muted);
+      font-size: 0.95rem;
+    }
+
+    .fs-category {
+      margin-bottom: 46px;
+      scroll-margin-top: 120px;
+    }
+
+    .fs-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid var(--fs-brown);
+    }
+
+    .fs-heading h2 {
+      margin: 0;
+      color: var(--fs-brown);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+
+    .fs-heading span {
+      color: var(--fs-muted);
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .fs-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0 28px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .fs-list li {
+      min-width: 0;
+      border-bottom: 1px solid var(--fs-line);
+    }
+
+    .fs-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      min-height: 64px;
+      padding: 14px 4px;
+      font-weight: 600;
+      line-height: 1.5;
+      text-decoration: none;
+    }
+
+    .fs-list a::after {
+      content: "↗";
+      color: var(--fs-brown);
+      flex-shrink: 0;
+    }
+
+    .fs-list a:hover {
+      background: var(--fs-paper);
+      text-decoration: underline;
+    }
+
+    .fs-back {
+      display: inline-block;
+      margin-bottom: 32px;
+      font-weight: 700;
+    }
+
+    .fs-profile-body {
+      max-width: 800px;
+      margin-top: 30px;
+      padding: 28px;
+      border-left: 5px solid var(--fs-gold);
+      background: var(--fs-paper);
+      line-height: 1.85;
+    }
+
+    .fs-profile-body p {
+      margin: 0;
+      white-space: pre-line;
+    }
+
+    .fs-empty {
+      padding: 24px;
+      border: 1px solid var(--fs-line);
+      background: var(--fs-paper);
+    }
+
+    @media (max-width: 850px) {
+      .fs-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .fs-page {
+        padding: 32px 18px 56px;
+      }
+
+      .fs-list {
+        grid-template-columns: 1fr;
+      }
+
+      .fs-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .fs-tools {
+        padding: 18px;
+      }
+    }
+  </style>
+
+  <script src="js/components.js" defer></script>
+</head>
+
+<body>
+  <div id="header-placeholder"></div>
+
+  <main id="main-content" class="fs-page">
+    <!-- Species directory -->
+    <div id="fs-directory">
+      <header class="fs-intro">
+        <p class="fs-eyebrow">ForAgLab · Species Library</p>
+        <h1>Forage Species</h1>
+        <p class="fs-lead">
+          Browse perennial forage grasses and legumes.
+          Select a species name to open its profile.
+          Descriptions will be added individually as they become available.
+        </p>
+      </header>
+
+      <div class="fs-tools" role="search" aria-label="Search forage species">
+        <label for="fs-search">Find a forage species</label>
+        <input
+          id="fs-search"
+          type="search"
+          placeholder="Search by species name..."
+          autocomplete="off"
+          aria-controls="fs-groups"
+        >
+
+        <nav class="fs-shortcuts" aria-label="Species categories">
+          <a href="#cool-season-grasses">Cool Season Grasses</a>
+          <a href="#warm-season-grasses">Warm Season Grasses</a>
+          <a href="#legumes">Legumes</a>
+        </nav>
+      </div>
+
+      <p id="fs-count" class="fs-count" role="status"></p>
+
+      <div id="fs-groups"></div>
+
+      <p id="fs-no-results" class="fs-empty" hidden>
+        No species match your search. Try another name.
+      </p>
+    </div>
+
+    <!-- Individual species profile -->
+    <article id="fs-profile" hidden>
+      <a class="fs-back" href="forage-species.html">
+        ← All forage species
+      </a>
+
+      <header class="fs-intro">
+        <p id="fs-profile-category" class="fs-eyebrow"></p>
+        <h1 id="fs-profile-title"></h1>
+      </header>
+
+      <div class="fs-profile-body">
+        <p id="fs-profile-description"></p>
+      </div>
+    </article>
+
+    <noscript>
+      <p>
+        Please enable JavaScript to browse the species directory and profiles.
+      </p>
+    </noscript>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+    /*
+     * SPECIES DIRECTORY
+     * Edit these lists to add, remove, or rename species.
+     */
+    const forageGroups = 
+[
+      {
+        id: "cool-season-grasses",
+        title: "Cool Season Perennial Grasses",
+        names: 
+[
+          "Smooth Bromegrass",
+          "Meadow Bromegrass",
+          "Mountain Bromegrass",
+          "Orchardgrass",
+          "Timothy",
+          "Alpine Timothy",
+          "Crested Wheatgrass",
+          "Siberian Wheatgrass",
+          "Slender Wheatgrass",
+          "Intermediate Wheatgrass",
+          "Pubescent Wheatgrass",
+          "Thickspike Wheatgrass",
+          "Streambank Wheatgrass",
+          "Western Wheatgrass",
+          "Russian Wildrye",
+          "Canada Wildrye",
+          "Tall Fescue",
+          "Meadow Fescue",
+          "Creeping Meadow Foxtail",
+          "Prairie Junegrass",
+          "Kentucky Bluegrass",
+          "Sandberg Bluegrass",
+          "Green Needlegrass",
+          "Needle and thread grass",
+          "Weeping Alkaligrass",
+          "Indian Ricegrass"
+        ]
+      },
+      {
+        id: "warm-season-grasses",
+        title: "Warm Season Perennial Grasses",
+        names: 
+[
+          "Big Bluestem",
+          "Sand Bluestem",
+          "Little Bluestem",
+          "Switchgrass",
+          "Indiangrass",
+          "Sideoats Grama",
+          "Alkali Sacaton",
+          "Buffalograss"
+        ]
+      },
+      {
+        id: "legumes",
+        title: "Legumes",
+        names: 
+[
+          "Red Clover",
+          "White Clover",
+          "Alsike Clover",
+          "Sweetclover",
+          "Alfalfa",
+          "Yellow-Flowered Alfalfa",
+          "Sainfoin",
+          "Birdsfoot Trefoil",
+          "Cicer Milkvetch"
+        ]
+      }
+    ];
+
+    /*
+     * SPECIES DESCRIPTIONS
+     *
+     * Add descriptions here later, using the exact species name.
+     * Backticks allow a description to span multiple lines.
+     *
+     * Example:
+     *
+     * "Alfalfa": `Your reviewed alfalfa description goes here.`,
+     *
+     * Separate entries with commas.
+     */
+    const forageDescriptions = {
+    };
+
+    function speciesSlug(name) {
+      return name
+        .toLowerCase()
+        .replace(/
+[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+    }
+
+    const allSpecies = forageGroups.flatMap(function(group) {
+      return group.names.map(function(name) {
+        return {
+          name: name,
+          category: group.title,
+          slug: speciesSlug(name)
+        };
+      });
+    });
+
+    const selectedSlug =
+      new URLSearchParams(window.location.search).get("species");
+
+    if (selectedSlug !== null) {
+      // Open an individual species profile.
+      document.getElementById("fs-directory").hidden = true;
+      document.getElementById("fs-profile").hidden = false;
+
+      const species = allSpecies.find(function(item) {
+        return item.slug === selectedSlug;
+      });
+
+      if (species) {
+        document.title =
+          species.name + " | Forage Species | ForAgLab";
+
+        document.getElementById("fs-profile-title").textContent =
+          species.name;
+
+        document.getElementById("fs-profile-category").textContent =
+          species.category;
+
+        document.getElementById("fs-profile-description").textContent =
+          forageDescriptions
+[species.name] ||
+          "Description coming soon. A detailed species profile will be added here.";
+      } else {
+        document.getElementById("fs-profile-title").textContent =
+          "Species not found";
+
+        document.getElementById("fs-profile-description").textContent =
+          "Please return to the directory and select a species.";
+      }
+    } else {
+      // Build the directory.
+      const groupsContainer = document.getElementById("fs-groups");
+
+      forageGroups.forEach(function(group) {
+        const section = document.createElement("section");
+        section.className = "fs-category";
+        section.id = group.id;
+        section.setAttribute("aria-labelledby", group.id + "-heading");
+
+        const headingRow = document.createElement("div");
+        headingRow.className = "fs-heading";
+
+        const heading = document.createElement("h2");
+        heading.id = group.id + "-heading";
+        heading.textContent = group.title;
+
+        const count = document.createElement("span");
+        count.textContent = group.names.length + " species";
+
+        headingRow.append(heading, count);
+
+        const list = document.createElement("ul");
+        list.className = "fs-list";
+
+        group.names.forEach(function(name) {
+          const item = document.createElement("li");
+          item.dataset.search = name.toLowerCase();
+
+          const link = document.createElement("a");
+          link.href =
+            "forage-species.html?species=" +
+            encodeURIComponent(speciesSlug(name));
+          link.textContent = name;
+
+          item.appendChild(link);
+          list.appendChild(item);
+        });
+
+        section.append(headingRow, list);
+        groupsContainer.appendChild(section);
+      });
+
+      function filterSpecies() {
+        const query = document
+          .getElementById("fs-search")
+          .value.trim()
+          .toLowerCase();
+
+        let visibleTotal = 0;
+
+        document.querySelectorAll(".fs-category").forEach(function(section) {
+          let visibleInGroup = 0;
+
+          section.querySelectorAll(".fs-list li").forEach(function(item) {
+            const matches = item.dataset.search.includes(query);
+            item.hidden = !matches;
+
+            if (matches) visibleInGroup++;
+          });
+
+          section.hidden = visibleInGroup === 0;
+
+          section.querySelector(".fs-heading span").textContent =
+            visibleInGroup + " species";
+
+          visibleTotal += visibleInGroup;
+        });
+
+        document.getElementById("fs-count").textContent =
+          "Showing " + visibleTotal + " of " +
+          allSpecies.length + " species";
+
+        document.getElementById("fs-no-results").hidden =
+          visibleTotal !== 0;
+      }
+
+      document.getElementById("fs-search")
+        .addEventListener("input", filterSpecies);
+
+      filterSpecies();
+    }
+  </script>
+</body>
+</html>
