@@ -4,37 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Forage Species | Forage Agronomy Lab | University of Wyoming</title>
+  <title>Forage Species Library | ForAgLab | University of Wyoming</title>
 
   <meta
     name="description"
-    content="Botanical descriptions, ecological adaptation, and forage management profiles for grasses and legumes from the Forage Agronomy Lab at the University of Wyoming."
+    content="Explore comprehensive agronomic, botanical, and management profiles for cool-season grasses, warm-season grasses, and forage legumes with the University of Wyoming Forage Agronomy Lab."
   >
 
   <!-- Existing website styles -->
   <link rel="stylesheet" href="css/style.css">
 
   <style>
-    /* =====================================================
-       FORAGE SPECIES DIRECTORY & FORAGLAB SPECIES PROFILE
-       Scoped under .fs-page to harmonize with UW ForAgLab
-       ===================================================== */
+    /* Scoped styles for Forage Species Library (UW Brown & Gold Theme) */
     .fs-page {
       --fs-brown: #492f24;
-      --fs-brown-dark: #332018;
       --fs-gold: #ffc425;
-      --fs-gold-soft: #fff6db;
-      --fs-paper: #faf8f3;
-      --fs-card: #ffffff;
+      --fs-gold-light: #fff8e1;
+      --fs-paper: #faf8f2;
       --fs-line: #ded8cb;
-      --fs-muted: #5e564c;
-      --fs-green: #2d5a27;
+      --fs-muted: #625b51;
+      --fs-text: #29251f;
 
-      max-width: 1180px;
+      max-width: 1150px;
       margin: 0 auto;
-      padding: 48px 24px 84px;
-      color: #26221e;
-      font-family: inherit;
+      padding: 48px 24px 80px;
+      color: var(--fs-text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     }
 
     .fs-page [hidden] {
@@ -47,10 +42,10 @@
       box-sizing: border-box;
     }
 
-    /* ── Header / Hero Banner ── */
+    /* Intro & Headers */
     .fs-intro {
       border-top: 6px solid var(--fs-gold);
-      padding: 28px 0 20px;
+      padding: 28px 0 16px;
       margin-bottom: 24px;
     }
 
@@ -64,88 +59,73 @@
     }
 
     .fs-page h1 {
-      margin: 0 0 14px;
+      margin: 0 0 16px;
       color: var(--fs-brown);
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
-      line-height: 1.12;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 1.1;
     }
 
     .fs-lead {
-      max-width: 760px;
+      max-width: 800px;
       margin: 0;
       color: var(--fs-muted);
-      font-size: 1.08rem;
+      font-size: 1.1rem;
       line-height: 1.7;
     }
 
-    /* ── Directory Search & Category Filter Bar ── */
+    /* Search & Filter Toolbar */
     .fs-tools {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 18px 24px;
-      align-items: end;
       padding: 22px 24px;
-      margin-bottom: 28px;
+      margin-bottom: 32px;
       border: 1px solid var(--fs-line);
       background: var(--fs-paper);
-      border-radius: 6px;
     }
 
-    .fs-search-wrap label {
+    .fs-tools label {
       display: block;
       margin-bottom: 8px;
       font-weight: 700;
-      font-size: 0.92rem;
       color: var(--fs-brown);
     }
 
-    .fs-search-wrap input {
+    .fs-tools input {
       width: 100%;
-      min-height: 44px;
-      padding: 10px 14px;
-      border: 1px solid #b5ab9b;
-      border-radius: 4px;
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 1px solid #978b78;
+      border-radius: 0;
       background: #fff;
-      color: #26221e;
+      color: var(--fs-text);
       font: inherit;
     }
 
-    .fs-filter-tabs {
+    .fs-shortcuts {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 12px 20px;
+      margin-top: 16px;
+      font-size: 0.95rem;
     }
 
-    .fs-filter-btn {
-      padding: 10px 16px;
-      border: 1px solid var(--fs-brown);
-      border-radius: 4px;
-      background: #fff;
+    .fs-shortcuts a {
       color: var(--fs-brown);
-      font: inherit;
-      font-size: 0.9rem;
+      text-decoration: underline;
+      text-underline-offset: 4px;
       font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .fs-filter-btn:hover {
-      background: var(--fs-gold-soft);
-    }
-
-    .fs-filter-btn.active {
-      background: var(--fs-brown);
-      color: #fff;
+    .fs-shortcuts a:hover {
+      color: #000;
+      text-decoration-thickness: 2px;
     }
 
     .fs-count {
-      margin: 0 0 24px;
+      margin: 0 0 28px;
       color: var(--fs-muted);
-      font-size: 0.94rem;
+      font-size: 0.95rem;
     }
 
-    /* ── Category Sections & Species Grid ── */
     .fs-category {
       margin-bottom: 44px;
       scroll-margin-top: 100px;
@@ -153,11 +133,9 @@
 
     .fs-heading {
       display: flex;
-      justify-content: space-between;
       align-items: baseline;
       gap: 16px;
       padding-bottom: 12px;
-      margin-bottom: 14px;
       border-bottom: 2px solid var(--fs-brown);
     }
 
@@ -170,15 +148,15 @@
 
     .fs-heading span {
       color: var(--fs-muted);
-      font-size: 0.88rem;
-      font-weight: 600;
+      font-size: 0.9rem;
       white-space: nowrap;
     }
 
+    /* Grid List of Species */
     .fs-list {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px 22px;
+      gap: 0 28px;
       margin: 0;
       padding: 0;
       list-style: none;
@@ -186,6 +164,7 @@
 
     .fs-list li {
       min-width: 0;
+      border-bottom: 1px solid var(--fs-line);
     }
 
     .fs-list a {
@@ -193,275 +172,242 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 13px 16px;
-      border: 1px solid var(--fs-line);
-      border-left: 4px solid var(--fs-brown);
-      border-radius: 4px;
-      background: var(--fs-card);
-      color: var(--fs-brown);
+      min-height: 60px;
+      padding: 12px 4px;
       font-weight: 600;
+      line-height: 1.4;
       text-decoration: none;
-      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+      color: var(--fs-brown);
     }
 
-    .fs-list a:hover {
-      background: var(--fs-gold-soft);
-      border-left-color: var(--fs-gold);
-      transform: translateY(-1px);
-    }
-
-    .fs-list a .fs-status-dot {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--fs-muted);
+    .fs-list a .fs-badge-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--fs-gold);
+      margin-right: 6px;
       flex-shrink: 0;
     }
 
-    /* =====================================================
-       FORAGLAB INDIVIDUAL SPECIES FACT SHEET VIEW
-       ===================================================== */
-    .fs-breadcrumb {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 24px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--fs-line);
+    .fs-list a::after {
+      content: "→";
+      color: var(--fs-brown);
+      flex-shrink: 0;
+      font-weight: bold;
+      transition: transform 0.15s ease;
     }
 
+    .fs-list a:hover {
+      background: var(--fs-paper);
+      text-decoration: underline;
+      padding-left: 8px;
+    }
+
+    .fs-list a:hover::after {
+      transform: translateX(3px);
+    }
+
+    .fs-empty {
+      padding: 24px;
+      border: 1px solid var(--fs-line);
+      background: var(--fs-paper);
+    }
+
+    /* Detailed Species Fact Sheet View */
     .fs-back {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border: 1px solid var(--fs-brown);
-      border-radius: 4px;
-      background: #fff;
-      color: var(--fs-brown);
+      gap: 6px;
+      margin-bottom: 24px;
       font-weight: 700;
-      font-size: 0.92rem;
+      color: var(--fs-brown);
       text-decoration: none;
+      border: 1px solid var(--fs-line);
+      padding: 8px 16px;
+      background: var(--fs-paper);
     }
 
     .fs-back:hover {
-      background: var(--fs-gold-soft);
+      background: #fff;
+      border-color: var(--fs-brown);
     }
 
-    .fs-print-btn {
-      padding: 8px 14px;
-      border: 1px solid var(--fs-line);
-      border-radius: 4px;
-      background: var(--fs-paper);
-      color: var(--fs-brown);
-      font: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
+    .fs-profile-header {
+      margin-bottom: 24px;
     }
 
-    .fs-print-btn:hover {
-      background: var(--fs-gold-soft);
-    }
-
-    /* Two-column ForAgLab species profile layout:
-       Left = structured species information
-       Right = taxonomy summary card + image gallery */
-    .fs-sheet-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.65fr) minmax(290px, 1fr);
-      gap: 36px;
-      align-items: start;
-    }
-
-    /* Taxonomy Table at Top of Profile  */
-    .fs-taxonomy-box {
-      margin-bottom: 28px;
-      border: 1px solid var(--fs-line);
-      border-top: 4px solid var(--fs-brown);
-      border-radius: 4px;
-      background: var(--fs-paper);
-      overflow: hidden;
-    }
-
-    .fs-tax-row {
-      display: grid;
-      grid-template-columns: 210px 1fr;
-      padding: 11px 16px;
-      border-bottom: 1px solid var(--fs-line);
-      font-size: 0.96rem;
-      line-height: 1.5;
-    }
-
-    .fs-tax-row:last-child {
-      border-bottom: none;
-    }
-
-    .fs-tax-label {
-      font-weight: 700;
-      color: var(--fs-brown);
-    }
-
-    .fs-tax-val {
-      color: #26221e;
-    }
-
-    .fs-tax-val em {
+    .fs-scientific-title {
       font-style: italic;
+      color: var(--fs-muted);
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      margin: 6px 0 16px;
+      font-weight: 400;
     }
 
-    /* Main Content Sections (Description, Ecological Adaptations, Uses & Management) */
-    .fs-section-block {
-      margin-bottom: 30px;
-      padding-bottom: 22px;
-      border-bottom: 1px solid var(--fs-line);
-    }
-
-    .fs-section-block:last-child {
-      border-bottom: none;
-    }
-
-    .fs-section-block h2 {
-      margin: 0 0 16px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid var(--fs-gold);
-      color: var(--fs-brown);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.45rem;
-    }
-
-    .fs-field {
-      margin: 0 0 12px;
-      line-height: 1.72;
-      font-size: 1rem;
-    }
-
-    .fs-field strong {
-      color: var(--fs-brown-dark);
-    }
-
-    /* Quick Attribute Badges (Life Span, Season, USDA Symbol) */
-    .fs-quick-pills {
+    .fs-meta-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-top: 14px;
     }
 
     .fs-pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--fs-gold-soft);
-      border: 1px solid #e6c86e;
-      color: var(--fs-brown-dark);
-      font-size: 0.86rem;
+      display: inline-block;
+      padding: 4px 12px;
+      font-size: 0.85rem;
       font-weight: 700;
-    }
-
-    /* Right Sidebar: Photo Gallery & Wyoming Quick Reference */
-    .fs-sidebar {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .fs-photo-card {
+      background: var(--fs-paper);
       border: 1px solid var(--fs-line);
-      border-radius: 6px;
-      background: #fff;
-      overflow: hidden;
-    }
-
-    .fs-photo-card img {
-      display: block;
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      background: #eae5da;
-    }
-
-    .fs-photo-placeholder {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 200px;
-      padding: 24px;
-      background: var(--fs-paper);
-      color: var(--fs-muted);
-      text-align: center;
-      font-size: 0.92rem;
-      line-height: 1.5;
-    }
-
-    .fs-photo-caption {
-      padding: 10px 14px;
-      border-top: 1px solid var(--fs-line);
-      background: var(--fs-paper);
-      color: var(--fs-muted);
-      font-size: 0.84rem;
-      line-height: 1.45;
-    }
-
-    .fs-wy-box {
-      padding: 18px 20px;
-      border: 1px solid var(--fs-line);
-      border-left: 5px solid var(--fs-gold);
-      border-radius: 4px;
-      background: var(--fs-paper);
-    }
-
-    .fs-wy-box h3 {
-      margin: 0 0 10px;
       color: var(--fs-brown);
-      font-size: 1.05rem;
+      border-radius: 2px;
     }
 
-    .fs-wy-box p {
+    .fs-pill.gold {
+      background: var(--fs-gold);
+      color: #000;
+      border-color: #e0aa1b;
+    }
+
+    /* Fact Sheet Section Cards */
+    .fs-sheet-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 32px;
+      margin-top: 24px;
+    }
+
+    .fs-section-card {
+      background: #fff;
+      border: 1px solid var(--fs-line);
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .fs-section-card h2 {
+      margin: 0 0 16px;
+      color: var(--fs-brown);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.4rem;
+      border-bottom: 2px solid var(--fs-gold);
+      padding-bottom: 8px;
+    }
+
+    .fs-section-card p {
+      margin: 0 0 16px;
+      line-height: 1.8;
+      color: var(--fs-text);
+    }
+
+    .fs-section-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Data Matrix / Quick Spec Table */
+    .fs-spec-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
       margin: 0;
-      font-size: 0.92rem;
-      line-height: 1.6;
-      color: var(--fs-muted);
+      padding: 0;
+      list-style: none;
     }
 
-    @media (max-width: 900px) {
-      .fs-tools {
-        grid-template-columns: 1fr;
-      }
+    .fs-spec-item {
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--fs-line);
+    }
 
+    .fs-spec-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .fs-spec-label {
+      display: block;
+      font-weight: 700;
+      color: var(--fs-brown);
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .fs-spec-val {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--fs-text);
+    }
+
+    /* Two photos per profile; preserve the existing brown-and-gold layout. */
+    .fs-photo-gallery { display: grid; gap: 20px; }
+    .fs-photo-gallery figure { margin: 0; min-width: 0; }
+    .fs-photo-gallery img { display: block; width: 100%; height: auto; border: 1px solid var(--fs-line); }
+    .fs-photo-gallery figcaption { margin-top: 8px; font-size: 0.85rem; line-height: 1.5; color: var(--fs-muted); overflow-wrap: anywhere; }
+    .fs-photo-placeholder { padding: 30px 12px; border: 1px dashed var(--fs-line); background: #fff; color: var(--fs-muted); text-align: center; overflow-wrap: anywhere; font-size: 0.9rem; }
+
+    /* Sidebar Callout */
+    .fs-sidebar-card {
+      background: var(--fs-paper);
+      border: 1px solid var(--fs-line);
+      border-top: 4px solid var(--fs-brown);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .fs-sidebar-card h3 {
+      margin: 0 0 12px;
+      color: var(--fs-brown);
+      font-size: 1.15rem;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .fs-warning-card {
+      background: #fdf5f5;
+      border: 1px solid #f0c5c5;
+      border-left: 5px solid #c9302c;
+      padding: 18px;
+      margin-top: 20px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .fs-warning-card strong {
+      color: #c9302c;
+      display: block;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 920px) {
       .fs-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-
       .fs-sheet-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 580px) {
       .fs-page {
         padding: 32px 16px 56px;
       }
-
       .fs-list {
         grid-template-columns: 1fr;
       }
-
-      .fs-tax-row {
-        grid-template-columns: 1fr;
-        gap: 4px;
+      .fs-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
       }
-    }
-
-    @media print {
-      #header-placeholder,
-      #footer-placeholder,
-      .fs-breadcrumb {
-        display: none !important;
+      .fs-tools {
+        padding: 16px;
       }
-      .fs-page {
-        padding: 0;
+      .fs-section-card {
+        padding: 20px;
       }
     }
   </style>
@@ -473,209 +419,683 @@
   <div id="header-placeholder"></div>
 
   <main id="main-content" class="fs-page">
-    <!-- ==========================================
-         VIEW 1: FORAGE SPECIES DIRECTORY (43 SPECIES)
-         ========================================== -->
+    <!-- Species directory view -->
     <div id="fs-directory">
       <header class="fs-intro">
-        <p class="fs-eyebrow">ForAgLab · University of Wyoming</p>
-        <h1>Forage Species</h1>
+        <p class="fs-eyebrow">ForAgLab · Extension &amp; Research</p>
+        <h1>Forage Species Library</h1>
         <p class="fs-lead">
-          Explore forage grasses and legumes.
-          Click any species name to view its characteristics, adaptation, and establishment information.
+          Comprehensive botanical descriptions, ecological adaptations, forage quality, season of use, and establishment guidelines for cool-season grasses, warm-season grasses, and forage legumes cultivated in Wyoming and the Intermountain West.
         </p>
       </header>
 
-      <div class="fs-tools" role="search" aria-label="Filter and search forage species">
-        <div class="fs-search-wrap">
-          <label for="fs-search">Search by common or scientific name</label>
-          <input
-            id="fs-search"
-            type="search"
-            placeholder="e.g., Alfalfa..."
-            autocomplete="off"
-          >
-        </div>
+      <div class="fs-tools" role="search" aria-label="Search forage species">
+        <label for="fs-search">Find a Forage Species</label>
+        <input
+          id="fs-search"
+          type="search"
+          placeholder="Search by common name, scientific name, or trait (e.g., Alfalfa, Bromus, Drought, Saline)..."
+          autocomplete="off"
+          aria-controls="fs-groups"
+        >
 
-        <div class="fs-filter-tabs" role="group" aria-label="Filter by category">
-          <button type="button" class="fs-filter-btn active" data-filter="all">All Species (43)</button>
-          <button type="button" class="fs-filter-btn" data-filter="legumes">Legumes</button>
-          <button type="button" class="fs-filter-btn" data-filter="cool-season-grasses">Cool-Season Grasses</button>
-          <button type="button" class="fs-filter-btn" data-filter="warm-season-grasses">Warm-Season Grasses</button>
-        </div>
+        <nav class="fs-shortcuts" aria-label="Species categories">
+          <a href="#cool-season-grasses">Cool Season Perennial Grasses (12)</a>
+          <a href="#warm-season-grasses">Warm Season Perennial Grasses (5)</a>
+          <a href="#legumes">Legumes (8)</a>
+        </nav>
       </div>
 
       <p id="fs-count" class="fs-count" role="status"></p>
 
       <div id="fs-groups"></div>
 
-      <p id="fs-no-results" class="fs-wy-box" hidden>
-        No forage species match your search. Try clearing the search box or switching categories.
+      <p id="fs-no-results" class="fs-empty" hidden>
+        No forage species match your search query. Try another keyword.
       </p>
     </div>
 
-    <!-- ==========================================
-         VIEW 2: FORAGLAB INDIVIDUAL SPECIES PROFILE
-         ========================================== -->
+    <!-- Individual species fact sheet profile view -->
     <article id="fs-profile" hidden>
-      <div class="fs-breadcrumb">
-        <a class="fs-back" href="forage-species.html">← Back to All Forage Species</a>
-        <button type="button" class="fs-print-btn" onclick="window.print()">Print / Save Species Fact Sheet</button>
-      </div>
+      <a class="fs-back" href="forage-species.html">
+        ← Back to Species Library
+      </a>
 
-      <header class="fs-intro">
+      <header class="fs-profile-header">
         <p id="fs-profile-category" class="fs-eyebrow"></p>
-        <h1 id="fs-profile-title"></h1>
+        <h1 id="fs-profile-title" style="margin-bottom: 4px;"></h1>
+        <p id="fs-profile-scientific" class="fs-scientific-title"></p>
+        <div id="fs-profile-pills" class="fs-meta-pills"></div>
       </header>
 
       <div class="fs-sheet-grid">
-        <!-- Left Column: ForAgLab Structured Text Sections -->
-        <div class="fs-sheet-main">
-          <p class="fs-field"><em id="fs-scientific-name"></em> <span id="fs-authority"></span></p>
-            <p class="fs-field"><strong>Life Span:</strong> <span id="fs-lifespan"></span></p>
-            <p class="fs-field"><strong>Origin:</strong> <span id="fs-origin"></span></p>
-            <p class="fs-field"><strong>Season:</strong> <span id="fs-season"></span></p>
-          <section class="fs-section-block">
-            <h2>Characteristics</h2>
-            <p id="fs-characteristics" class="fs-field"></p>
+        <!-- Main Content Column -->
+        <div class="fs-main-col">
+          <!-- Characteristics & Growth -->
+          <section class="fs-section-card">
+            <h2>Plant Characteristics &amp; Growth Habit</h2>
+            <div id="fs-profile-characteristics"></div>
           </section>
-          <section class="fs-section-block">
-            <h2>Adaptation</h2>
-            <p class="fs-field"><strong>Soil:</strong> <span id="fs-soil"></span></p>
-            <p class="fs-field"><strong>Precipitation Zone/Range:</strong> <span id="fs-precipitation"></span></p>
-            <p class="fs-field"><strong>Temperature:</strong> <span id="fs-temperature"></span></p>
-            <p class="fs-field"><strong>pH: Alkalinity/Salinity:</strong> <span id="fs-ph"></span></p>
-            <p class="fs-field"><strong>Forage Value:</strong> <span id="fs-forageValue"></span></p>
-            <p class="fs-field"><strong>Ideal Season of Use:</strong> <span id="fs-idealUse"></span></p>
-            <p class="fs-field"><strong>Known Toxicities:</strong> <span id="fs-toxicities"></span></p>
+
+          <!-- Forage Value & Grazing Management -->
+          <section class="fs-section-card">
+            <h2>Forage Quality &amp; Utilization</h2>
+            <ul class="fs-spec-list">
+              <li class="fs-spec-item">
+                <span class="fs-spec-label">Forage Value &amp; Palatability</span>
+                <div class="fs-spec-val" id="fs-profile-forage-value"></div>
+              </li>
+              <li class="fs-spec-item">
+                <span class="fs-spec-label">Ideal Season of Use &amp; Grazing Management</span>
+                <div class="fs-spec-val" id="fs-profile-season-use"></div>
+              </li>
+            </ul>
+
+            <div id="fs-profile-toxicity" hidden class="fs-warning-card"></div>
           </section>
-          <section class="fs-section-block">
-            <h2>Establishment</h2>
-            <p class="fs-field"><strong>Season:</strong> <span id="fs-establishmentSeason"></span></p>
-            <p class="fs-field"><strong>Rate: Drill/Broadcast:</strong> <span id="fs-rate"></span></p>
-            <p class="fs-field"><strong>Depth:</strong> <span id="fs-depth"></span></p>
-            <p class="fs-field"><strong>Methods:</strong> <span id="fs-methods"></span></p>
+
+          <!-- Establishment -->
+          <section class="fs-section-card">
+            <h2>Establishment &amp; Seeding Guidelines</h2>
+            <ul class="fs-spec-list">
+              <li class="fs-spec-item">
+                <span class="fs-spec-label">Seeding Season</span>
+                <div class="fs-spec-val" id="fs-profile-est-season"></div>
+              </li>
+              <li class="fs-spec-item">
+                <span class="fs-spec-label">Seeding Rate</span>
+                <div class="fs-spec-val" id="fs-profile-est-rate"></div>
+              </li>
+              <li class="fs-spec-item">
+                <span class="fs-spec-label">Seeding Depth</span>
+                <div class="fs-spec-val" id="fs-profile-est-depth"></div>
+              </li>
+              <li class="fs-spec-item">
+                <span class="fs-spec-label">Seedbed Preparation &amp; Methods</span>
+                <div class="fs-spec-val" id="fs-profile-est-methods"></div>
+              </li>
+            </ul>
           </section>
         </div>
 
-        <!-- Right Column: Photos & Quick Notes -->
-        <aside class="fs-sidebar">
-          <div id="fs-photo-container"></div>
-
-          <div class="fs-wy-box">
-            <h3>Wyoming Forage Agronomy Note</h3>
-            <p id="fs-wyoming-note"></p>
+        <!-- Right Sidebar Column: Ecological Adaptations -->
+        <aside class="fs-sidebar-col">
+          <section class="fs-sidebar-card" aria-labelledby="fs-photo-heading">
+            <h3 id="fs-photo-heading">Species Photos</h3>
+            <div id="fs-profile-photos" class="fs-photo-gallery"></div>
+          </section>
+          <div class="fs-sidebar-card">
+            <h3>Ecological Adaptations</h3>
+            <ul class="fs-spec-list">
+              <li class="fs-spec-item">
+                <span class="fs-spec-label">Soil &amp; Moisture Requirements</span>
+                <div class="fs-spec-val" id="fs-profile-soil"></div>
+              </li>
+              <li class="fs-spec-item">
+                <span class="fs-spec-label">Precipitation Range</span>
+                <div class="fs-spec-val" id="fs-profile-precip"></div>
+              </li>
+              <li class="fs-spec-item">
+                <span class="fs-spec-label">Temperature &amp; Hardiness</span>
+                <div class="fs-spec-val" id="fs-profile-temp"></div>
+              </li>
+              <li class="fs-spec-item">
+                <span class="fs-spec-label">Soil pH &amp; Salinity</span>
+                <div class="fs-spec-val" id="fs-profile-ph"></div>
+              </li>
+              <li class="fs-spec-item">
+                <span class="fs-spec-label">Origin &amp; History</span>
+                <div class="fs-spec-val" id="fs-profile-origin"></div>
+              </li>
+            </ul>
           </div>
         </aside>
       </div>
     </article>
+
+    <noscript>
+      <p>Please enable JavaScript to browse the forage species directory and fact sheets.</p>
+    </noscript>
   </main>
 
   <div id="footer-placeholder"></div>
 
   <script>
-    /* =====================================================
-       1. MASTER LIST OF YOUR 43 FORAGE SPECIES BY CATEGORY
-       ===================================================== */
+    /*
+     * FORAGE GROUPS (25 Species with Descriptions)
+     */
     const forageGroups = [
       {
-        id: "legumes",
-        title: "Legumes",
-        defaultSeason: "Cool/Warm-season Legume",
-        names: [
-          "Alfalfa",
-          "Alsike Clover",
-          "Birdsfoot Trefoil",
-          "Cicer Milkvetch",
-          "Red Clover",
-          "Sainfoin",
-          "Sweetclover",
-          "White Clover",
-          "Yellow-Flowered Alfalfa"
-        ]
+            "id": "cool-season-grasses",
+            "title": "Cool Season Perennial Grasses",
+            "names": [
+                  "Smooth Bromegrass",
+                  "Meadow Bromegrass",
+                  "Orchardgrass",
+                  "Timothy",
+                  "Alpine Timothy",
+                  "Crested Wheatgrass",
+                  "Intermediate Wheatgrass",
+                  "Western Wheatgrass",
+                  "Russian Wildrye",
+                  "Canada Wildrye",
+                  "Tall Fescue",
+                  "Creeping Meadow Foxtail"
+            ]
       },
       {
-        id: "cool-season-grasses",
-        title: "Cool Season Grasses",
-        defaultSeason: "Cool-season",
-        names: [
-          "Alpine Timothy",
-          "Canada Wildrye",
-          "Creeping Meadow Foxtail",
-          "Crested Wheatgrass",
-          "Green Needlegrass",
-          "Indian Ricegrass",
-          "Intermediate Wheatgrass",
-          "Kentucky Bluegrass",
-          "Meadow Bromegrass",
-          "Meadow Fescue",
-          "Mountain Bromegrass",
-          "Needle and thread grass",
-          "Orchardgrass",
-          "Prairie Junegrass",
-          "Pubescent Wheatgrass",
-          "Russian Wildrye",
-          "Sandberg Bluegrass",
-          "Siberian Wheatgrass",
-          "Slender Wheatgrass",
-          "Smooth Bromegrass",
-          "Streambank Wheatgrass",
-          "Tall Fescue",
-          "Thickspike Wheatgrass",
-          "Timothy",
-          "Weeping Alkaligrass",
-          "Western Wheatgrass"
-        ]
+            "id": "warm-season-grasses",
+            "title": "Warm Season Perennial Grasses",
+            "names": [
+                  "Big Bluestem",
+                  "Sand Bluestem",
+                  "Little Bluestem",
+                  "Switchgrass",
+                  "Sideoats Grama"
+            ]
       },
       {
-        id: "warm-season-grasses",
-        title: "Warm Season Grasses",
-        defaultSeason: "Warm-season",
-        names: [
-          "Alkali Sacaton",
-          "Big Bluestem",
-          "Buffalograss",
-          "Indiangrass",
-          "Little Bluestem",
-          "Sand Bluestem",
-          "Sideoats Grama",
-          "Switchgrass"
-        ]
+            "id": "legumes",
+            "title": "Legumes",
+            "names": [
+                  "Red Clover",
+                  "White Clover",
+                  "Alsike Clover",
+                  "Alfalfa",
+                  "Yellow-Flowered Alfalfa",
+                  "Sainfoin",
+                  "Birdsfoot Trefoil",
+                  "Cicer Milkvetch"
+            ]
       }
-    ];
+];
 
-    /* =====================================================
-       2. FORAGLAB SPECIES PROFILES DATABASE
-       Copy the "Smooth Bromegrass" block below for each species
-       as you write its description. Any species not yet added
-       automatically displays clean placeholder fields.
-       ===================================================== */
-    const speciesProfiles = {
-      "Smooth Bromegrass": {
-            "scientificName": "Bromus inermis",
-            "authority": "Leyss.",
-            "lifespan": "Perennial",
-            "origin": "Introduced; native to Europe and western Asia",
-            "season": "Cool",
-            "characteristics": "Smooth Brome is a tall, long-lived perennial rhizomatous grass that forms a dense sod. It has an open panicle with short-awned or awnless spikelets and broad, leafy blades. It has excellent stand persistence and fills in gaps easily, making it useful for hay, pasture, erosion control, and weed suppression. It is a highly palatable forage option and nutritious during its early vegetative growth, making it valuable for spring grazing and hay production. However, forage quality and palatability decline rapidly after flowering. Smooth brome can be very competitive due to its vigorous rhizomes, which can be an advantage for establishing a productive stand, but can be a disadvantage when trying to obtain a diverse mixture of forage species. Additionally, it has limited summer production compared to other pasture grasses unless adequate moisture is maintained.",
-            "soil": "Best adapted to fertile, deep, loamy soils; also performs on stony loams. It is not tolerant of prolonged flooding.",
-            "precipitation": "Best production generally requires about 16 in. or more annual precipitation, or equivalent supplemental irrigation. It can be used on lower-rainfall sites with irrigation.",
-            "temperature": "Cold hardy and adapted over a broad Intermountain elevation range (about 3,000–12,000 ft in the USU range-plant guide). Summer heat can reduce regrowth, especially under dry conditions.",
-            "ph": "Mildly alkaline and moderately salt tolerant.",
-            "forageValue": "Excellent for all classes of domestic livestock and wildlife.",
-            "idealUse": "Best used during spring vegetative growth through early heading/inflorescence development. Quality declines rapidly after heading. Fall regrowth can provide valuable late-season grazing where moisture is adequate. Avoid prolonged close grazing that produces sod bound stands.",
-            "toxicities": "No known toxicity.",
-            "establishmentSeason": "Spring or late summer/early fall; late-fall dormant seeding is also used where the objective is to delay germination until spring.",
-            "rate": "About 5–10 lb/ac when seeded in a mixture; about 15 lb/ac when seeded alone.",
-            "depth": "1/4–3/4 in.",
-            "methods": "Use a firm, weed-free seedbed and drill. Broadcast seeding is also an option but make sure to increase seeding rate and follow with a cultipacker.",
-            "photos": []
-      }
+    /*
+     * DETAILED SPECIES PROFILES
+     * Compiled from agronomic and botanical fact sheets (University of Wyoming Forage Agronomy Lab)
+     */
+    const speciesData = {
+    "Smooth Bromegrass": {
+        "scientificName": "Bromus inermis Leyss.",
+        "lifespan": "Perennial",
+        "origin": "Introduced; native to Europe and western Asia",
+        "season": "Cool",
+        "characteristics": "Smooth Brome is a tall, long-lived perennial rhizomatous grass that forms a dense sod. It has an open panicle with short-awned or awnless spikelets and broad, leafy blades exhibiting a characteristic 'M' or 'W' constriction watermark across the blade. It has excellent stand persistence and fills in gaps easily, making it useful for hay, pasture, erosion control, and weed suppression. It is a highly palatable forage option and nutritious during its early vegetative growth, making it valuable for spring grazing and hay production. However, forage quality and palatability decline rapidly after flowering. Smooth brome can be very competitive due to its vigorous rhizomes, which can be an advantage for establishing a productive stand, but can be a disadvantage when trying to obtain a diverse mixture of forage species (it often dominates and outcompetes alfalfa or other companion species over time). Additionally, it has limited summer production compared to other pasture grasses unless adequate moisture is maintained.",
+        "soil": "Best adapted to fertile, deep, loamy soils; also performs on stony loams. It is not tolerant of prolonged flooding or high water tables.",
+        "precipitation": "Best production generally requires about 16 in. or more annual precipitation, or equivalent supplemental irrigation. It can be used on lower-rainfall sites with irrigation.",
+        "temperature": "Cold hardy and adapted over a broad Intermountain elevation range (about 3,000\u201312,000 ft in the USU range-plant guide). Summer heat can reduce regrowth, especially under dry conditions.",
+        "pH": "Mildly alkaline and moderately salt tolerant.",
+        "forageValue": "Excellent for all classes of domestic livestock and wildlife.",
+        "idealSeasonOfUse": "Best used during spring vegetative growth through early heading/inflorescence development. Quality declines rapidly after heading. Fall regrowth can provide valuable late-season grazing where moisture is adequate. Avoid prolonged close grazing that produces sod-bound stands. When stands become sod-bound, renovation via mechanical aeration or nitrogen fertilization is recommended.",
+        "establishment": {
+            "season": "Spring or late summer/early fall; late-fall dormant seeding is also used where the objective is to delay germination until spring.",
+            "rate": "Drill/Broadcast: About 5-10 lb PLS/ac when seeded in a mixture; about 15 lb PLS/ac when seeded alone (double rate for broadcast).",
+            "depth": "1/4\u20133/4 in.",
+            "methods": "Use a firm, weed-free seedbed and drill. Broadcast seeding is also an option but make sure to increase the seeding rate and follow with a cultipacker. Due to light, chaffy seeds, agitator seed boxes or seed carriers (like cracked corn or rice hulls) improve drill flow."
+        }
+    },
+    "Meadow Bromegrass": {
+        "scientificName": "Bromus biebersteinii Roemer & J.A. Schultes",
+        "lifespan": "Perennial",
+        "origin": "Introduced; native to southwestern Asia near Turkey",
+        "season": "Cool",
+        "characteristics": "Meadow bromegrass is a densely tufted cool-season perennial that generally grows 2-4 ft tall. It has numerous, mostly basal leaves and an open panicle, with the foliage tending to be softer and leafier than many range grasses. Meadow bromegrass is primarily a bunchgrass with short, non-aggressive rhizomes, making it easier to maintain in mixed pasture stands compared to smooth bromegrass. It is a valued pasture grass because of its excellent palatability, strong seedling vigor, and its ability to produce leafy forage throughout a long grazing season. Meadow brome matures earlier than smooth bromegrass but can provide valuable high-quality early spring forage and continued season-long rotational grazing when moisture is adequate. Its rapid tiller recovery following grazing or clipping far exceeds smooth bromegrass. Its primary limitation is moisture in Wyoming, so it does best in irrigated pasture or high-precipitation rangeland.",
+        "soil": "Adapted to a wide range of soils. Best performance is on fertile, moderately deep, well-drained soils. It can tolerate moderately acidic to weakly saline/alkaline conditions but does poorly on strongly saline soils and high-water-table sites.",
+        "precipitation": "Needs 14 in. annual precipitation for establishment.",
+        "temperature": "Very winter hardy. It maintains strong growth under cool conditions and has better hot-weather regrowth than smooth brome.",
+        "pH": "Tolerates moderately acidic through weakly alkaline conditions and some salinity but is not suited to strongly saline soils.",
+        "forageValue": "Excellent. Highly palatable to all classes of livestock and wildlife and one of the best forage grasses for intensive rotational grazing in the Northwest.",
+        "idealSeasonOfUse": "It initiates growth very early and maintains useful summer and fall regrowth. Highly responsive to rotational grazing; maintain a minimum 3\u20134 in. post-graze residual stubble.",
+        "establishment": {
+            "season": "Dryland/erosion-control seedings: late fall or very early spring; irrigated seedings: early to mid-spring.",
+            "rate": "Drill/Broadcast: 10 lb PLS/ac for a drilled full stand; 20 lb PLS/ac if broadcast or planting in a critical area. In alternate-row legume mixtures, 6\u20138 lb PLS/ac is recommended.",
+            "depth": "1/4\u20131/2 in.",
+            "methods": "Prepare a clean, firm, weed-free seedbed. A deep-furrow or double-disc drill with press wheels is suitable; the seed may not flow uniformly through some drills unless diluted with an appropriate carrier."
+        }
+    },
+    "Orchardgrass": {
+        "scientificName": "Dactylis glomerata L.",
+        "lifespan": "Perennial",
+        "origin": "Introduced; native to Europe and Asia",
+        "season": "Cool",
+        "characteristics": "Orchardgrass is a long-lived, erect bunchgrass typically 1.5\u20133.5 ft. tall. It has distinctive flattened shoots and a panicle with the spikelets in dense clusters at the ends of its branches. Orchardgrass is one of the higher-yielding introduced pasture grasses and is particularly well-suited for irrigated pastures. It will remain green and actively growing if adequate moisture is received throughout the season. It cures well for hay and is commonly planted with alfalfa or other legumes. Its primary limitations as a forage species are drought (production declines on dry sites), winter injury, and declining quality as the plant matures.",
+        "soil": "Grows on well-drained, clay to gravelly loam, shallow to deep soils. Does not tolerate prolonged saturation during the growing season.",
+        "precipitation": "Will establish with 16 in. of annual precipitation, but does best with at least 18 in.",
+        "temperature": "Winter hardy but can be vulnerable to winter kill, particularly under open, snowless sub-zero conditions or high-elevation frost pockets. Warm temperatures followed by severe cold in midwinter can cause injury. Overwintering success increases with adequate snow cover. Spring frost will decrease overall production.",
+        "pH": "Adapted from moderately acidic to moderately alkaline soils. Has a broad tolerance of pH 5.6\u20138.4, with best suitability near pH 5.75\u20137.5. Salinity tolerance is moderate to low.",
+        "forageValue": "Good to excellent. It is highly palatable and high yielding and recovers quickly from grazing or clipping for hay. It can be used for pasture, hay, and silage. Quality declines rapidly with maturity; harvesting near boot stage favors quality and regrowth.",
+        "idealSeasonOfUse": "Excellent for early spring grazing and repeated rotational grazing where moisture and fertility are adequate. Do not spring-graze during seedling year. Graze or cut before seedhead emergence to prevent coarse, unpalatable stems.",
+        "establishment": {
+            "season": "Early to mid-spring under irrigation; late fall or early spring for dryland sites.",
+            "rate": "About 4 lb PLS/ac drilled as a pure stand. Broadcast rates should be doubled.",
+            "depth": "1/4\u20131/2 in.",
+            "methods": "Use a firm, weed-free seedbed."
+        }
+    },
+    "Timothy": {
+        "scientificName": "Phleum pratense L.",
+        "lifespan": "Perennial",
+        "origin": "Introduced; native to Europe, Asia, and northern Africa",
+        "season": "Cool",
+        "characteristics": "Timothy is a cool-season, perennial bunchgrass with a distinct dense, spike-like seedhead. The base of the stem develops swollen, bulb-like internodes (haplocorms or corms) that store energy reserves and distinguish it from Alpine Timothy. Timothy produces soft, palatable forage and has long been valued as quality hay. It is well adapted to moist pastures and meadows with dependable soil moisture. Forage quality is high when grazed or cut during the vegetative to early heading stage, but decreases as the plant matures. Timothy is less suited than other pasture grasses to intense grazing because its shallow root system and swollen stem internodes can be damaged by close grazing and trampling, especially in wetter soils. It also has slow regrowth following grazing or cutting, making closer management important.",
+        "soil": "Best on moist, fertile, finer-textured soils such as clay, clay loam, and loam.",
+        "precipitation": "Adapted to areas with at least about 18 in. annual precipitation or irrigation. It has poor drought tolerance.",
+        "temperature": "Very winter hardy and tolerant of cold and ice encasement; not well adapted to prolonged high temperatures.",
+        "pH": "Best at pH 5.5\u20137.0 and does not tolerate alkaline conditions.",
+        "forageValue": "Good to excellent. It is highly palatable and nutritious early season, and somewhat palatable post seedhead development. It is preferred by cattle and horses, and especially valued as premium horse hay, although it has slow regrowth following hay cutting.",
+        "idealSeasonOfUse": "Best grazed or cut while vegetative to jointing/boot stage for high quality. For hay, boot to early head/flowering harvest is recommended. Avoid heavy spring trampling when soils are wet because the swollen basal internodes are vulnerable; maintain a 3\u20134 in. stubble to protect stem corms and basal buds.",
+        "establishment": {
+            "season": "Spring or fall, depending on the companion crop and region; fall seeding is common when included with winter grain/legume systems.",
+            "rate": "Drilled at 3\u20136 lb PLS/ac when seeded alone; 1\u20133 lb PLS/ac in mixtures. Double the rate if broadcast planting.",
+            "depth": "About 1/8\u20131/2 in.",
+            "methods": "Use a firm, weed-free seedbed. A grain drill, deep-furrow drill, or double-disc drill with press wheels is suitable. Broadcast seeding is also an option; shallow placement is critical because the seed is very small."
+        }
+    },
+    "Alpine Timothy": {
+        "scientificName": "Phleum alpinum L.",
+        "lifespan": "Perennial",
+        "origin": "Native to North American high-elevation regions",
+        "season": "Cool",
+        "characteristics": "Alpine timothy is a native, cool-season, densely tufted perennial grass adapted to alpine and subalpine environments. It is much shorter than common Timothy, only reaching 6-18 in. tall. Its oval to cylindrical seedhead is often bristly and purplish-tinged, and the stem lacks the swollen internodes classic to common Timothy. Alpine Timothy is well adapted to cold temperatures, short growing seasons, and moist to wet mountain environments. Although it is not typically considered a high production cultivated forage crop, it provides good quality, palatable forage for livestock, deer, and elk in mountainous rangeland. It is particularly valuable because it remains green and palatable late into the season when most other forages lose their appeal. Moderate rotational grazing typically provides greater foliage production than continuous heavy use.",
+        "soil": "Well to poorly drained soils, especially in mesic to wet alpine and subalpine meadows, bogs, streambanks, and moist slopes, at elevations from 4,000 \u2013 12,500 ft.",
+        "precipitation": "Prefers moist, high-elevation habitats. Can be found in as little as 16 in. annual precipitation areas.",
+        "temperature": "Highly cold tolerant; adapted to high elevations and high latitudes.",
+        "pH": "5.0 \u2013 7.5",
+        "forageValue": "Good. Palatable to livestock, deer, and elk. Nutritious forage in late season, but slow regrowth if heavily grazed.",
+        "idealSeasonOfUse": "Late-season forage in moist, alpine settings.",
+        "establishment": {
+            "season": "Seed inventory is very limited. Spring or fall establishment.",
+            "rate": "2.4 lb/ac when using bulk seed material.",
+            "depth": "No specified seeding depth has been studied, but seeds should be planted shallow, or on the surface if soil is moist.",
+            "methods": "Broadcast or drill into a firm, weed-free seedbed in restoration plantings; because the seed is very small, avoid deep placement."
+        }
+    },
+    "Crested Wheatgrass": {
+        "scientificName": "Agropyron cristatum (L.) Gaertn.",
+        "lifespan": "Perennial",
+        "origin": "Introduced; native from central Europe and the eastern Mediterranean through Mongolia and China",
+        "season": "Cool",
+        "characteristics": "Crested wheatgrass is an introduced, cool-season perennial bunchgrass that reaches a height of 12-36 inches tall with an oblong spike and relatively fine leaves and stems. It develops an extensive root system and begins growth early in the spring, typically about 2 weeks before native wheatgrass species. It has become one of the most widely used forage grazing species in Wyoming and the western United States due to its drought tolerance, cold hardiness, rapid establishment, strong persistence, and early spring production. It is highly palatable to livestock and some wildlife and provides excellent quality spring forage with high crude protein and digestible carbohydrates while actively growing. However, it produces very little summer growth once temperatures rise and soil moisture becomes limiting, and forage quality declines significantly when plants reach maturity and start to dry down. When it is alternately rested, it is highly resistant to grazing.",
+        "soil": "Adapted to a broad range of soils, but performs best in well-drained, loamy soils in semiarid rangelands.",
+        "precipitation": "Best suited to dryland areas receiving roughly 8\u201314 in. annual precipitation. Fairway types are generally recommended at about 10 in. or more.",
+        "temperature": "Very cold and drought-tolerant; best suited to areas with relatively short frost-free periods.",
+        "pH": "Mild to moderate salt tolerance (variety specific), alkali tolerance in select varieties.",
+        "forageValue": "Excellent in spring and fall when green growth is available. Highly palatable to livestock and wildlife and has excellent forage yields in areas where it is well adapted; high protein levels in spring and digestible carbohydrates remain high throughout growing period. Summer forage quality is considerably lower after maturity and dormancy.",
+        "idealSeasonOfUse": "Ideal for early spring grazing and fall regrowth. It greens up earlier than many native wheatgrasses and becomes coarse after seedhead development. Holds up to heavy grazing pressure (60-65%) once established. Graze heavily in spring to utilize high nutrition before culms lignify.",
+        "establishment": {
+            "season": "Late fall (dormant seeding) or early spring.",
+            "rate": "5 lb PLS/ac for a full stand. If incorporating in a mixture, ensure it is only a small proportion as it tends to overtake mature stands.",
+            "depth": "1/2 in. or less on fine to medium textured soil, and 1 in. or less on coarse soil.",
+            "methods": "Drill into a firm, weed-free seedbed."
+        }
+    },
+    "Intermediate Wheatgrass": {
+        "scientificName": "Thinopyrum intermedium (Host) Barkworth & D.R. Dewey",
+        "lifespan": "Perennial",
+        "origin": "Introduced; native to Europe and Asia",
+        "season": "Cool",
+        "characteristics": "Sod-forming grass that grows 30 to 48 inches tall. Reproduces through seed, tillers, or rhizomes. Leaves are glabrous and somewhat pubescent on blades and sheaths. Leaf blades are flat and range from 2 to 10 in. long depending on site conditions and plant health. Ligules are short and auricles are medium length and clasping. Spikelets are 14 to 32 mm long, and there are typically 6 to 12 florets per spikelet. Fibrous root system with long creeping rhizomes. Typically takes 1-2 growing seasons to fully establish.",
+        "soil": "Adapted to well-drained and loamy or fine textured soils.",
+        "precipitation": "Best in areas receiving at least 16 in. annual rainfall, will tolerate drought once established.",
+        "temperature": "Seeds will germinate best at moderate temperatures.",
+        "pH": "Good salt tolerance (mild to moderate salinity).",
+        "forageValue": "Good to excellent hay when cut early enough. Forage quality decreases with maturity. Greatest yield beginning at flowering but highest quality at vegetative stage.",
+        "idealSeasonOfUse": "Harvest or graze in spring or in fall post grain harvest.",
+        "establishment": {
+            "season": "Plant in fall or spring depending on environmental conditions.",
+            "rate": "10-15 lb/ac for drilled single stand. Increase to 18 lb/ac for broadcast.",
+            "depth": "1/4 to 1/2 in.",
+            "methods": "Plant into a firm, weed-free seedbed. Drill seed at a target rate of 12 lb PLS/ac accounting for percent germination of seed lot, recommended row spacing of 6-12 in. Increase target rate for broadcast. Quick establishment, but takes 1-2 growing seasons to be fully ready for use."
+        }
+    },
+    "Western Wheatgrass": {
+        "scientificName": "Pascopyrum smithii (Rydb.) A. L\u00f6ve",
+        "lifespan": "Long-lived perennial",
+        "origin": "Native",
+        "season": "Cool",
+        "characteristics": "Western wheatgrass is a native, cool-season perennial grass with strong rhizomatous nature leading to sod formation. Coarse textured leaves have sharp edges and produce a unique bluish-green tint and are often rough in texture with a sharp leaf-edge and the seedhead is a narrow spike. Its extensive rhizome system gives it excellent persistence and makes it particularly valuable for soil stabilization and rangeland rehabilitation. It produces lower yields than most introduced pasture grasses, however it produces higher yields than most native species, and because of its wide adaptability to Wyoming\u2019s dry, cold environments, it is a popular forage choice in wild rangeland areas. Forage quality is good when plants are actively growing in spring and early summer, with high protein concentration, but quality declines as plant matures. A mature crop can still offer useful forage into the dormant season, and can be cured and saved for later winter months if protein supplementation is available. Its strongest forage qualities are its rhizomatous nature, persistence, drought and cold adaptation, and tolerance of a wide range of soil types that limit many other forage species.",
+        "soil": "Extremely broad soil adaptation includes sand to clay, and deep to shallow soils. It performs especially well on fine-textured soils.",
+        "precipitation": "10-20 in. annual precipitation.",
+        "temperature": "Very winter hardy.",
+        "pH": "Tolerates moderately alkaline and saline soils and has moderate to high salt tolerance.",
+        "forageValue": "Good to excellent. Highly palatable in spring through early summer. Quality declines rapidly with maturity, although cured forage can provide quality winter feed. Good forage for domestic livestock; wildlife value is fair.",
+        "idealSeasonOfUse": "Best for spring and early-summer grazing. It can provide fall and winter forage after curing, especially when protein supplementation is available. Higher yielding compared to other native grasses. Moderate grazing and deferred rotation favor persistence and production.",
+        "establishment": {
+            "season": "Early spring on medium to heavy textured soil, or late fall on medium to light textured soil.",
+            "rate": "Drill/Broadcast: Between 6-12 lb PLS/ac as a pure-stand or if adding to a mixture, adjust to percent mix desired.",
+            "depth": "1/4\u20131/2 in.",
+            "methods": "Drill into a firm seedbed, and irrigate or time with rain if available. It can also be established in small areas using sod."
+        }
+    },
+    "Russian Wildrye": {
+        "scientificName": "Psathyrostachys juncea (Fisch.) Nevski",
+        "lifespan": "Perennial",
+        "origin": "Introduced; native to Siberia",
+        "season": "Cool",
+        "characteristics": "Russian wildrye is an introduced, cool-season, perennial bunchgrass that forms dense tufts and an extensive fibrous root system up to 6 to 8 ft deep. Its seedhead is a dense spike, and most of the foliage is concentrated near the base of the plant, making it not an ideal crop grown for hay. Russian wildrye is particularly valuable for dryland forage production because it is highly drought tolerant, cold hardy, and is well adapted to saline and alkaline soils. Livestock prefer its basal leaves, and it is valued for its extended forage season, from spring through fall, and sometimes into winter with optimal conditions. It is also fairly tolerant of grazing once established. However, establishment is its biggest hurdle: seedlings are weak and stands can be very slow to establish and require a well-managed pasture or seedbed.",
+        "soil": "Adapted to a wide range from silt loam to heavy clay, but performs best on fertile loams. It is less successful on very sandy, low-fertility dryland soils.",
+        "precipitation": "Can be grown in roughly 8\u201316 in. annual precipitation zones; drought tolerant.",
+        "temperature": "Very cold hardy. It is not shade tolerant.",
+        "pH": "Salt-tolerant; suited to moderately alkaline or saline sites.",
+        "forageValue": "Best adapted to dryland pasture. Livestock strongly prefer its basal leaves, and it provides green forage from spring into early/mid summer but is also recommended for late summer through winter grazing. It has a longer growing period than most dryland grasses. It also regrows quickly after cutting, lending itself to be used on irrigated pasture as well.",
+        "idealSeasonOfUse": "Best for spring through early summer grazing, but can also be grazed late summer through winter when conditions allow.",
+        "establishment": {
+            "season": "Spring or fall; establishment is typically slow, so maintain weed-free seedbeds and defer grazing until after plants have set seed and roots are well established.",
+            "rate": "4 lb PLS/ac at a row spacing of 18 in (wide row spacing is essential to reduce intraspecific root competition).",
+            "depth": "1/4 in. or less.",
+            "methods": "Drill into a firm seedbed, preferably in relatively wide rows (18 in. or greater)."
+        }
+    },
+    "Canada Wildrye": {
+        "scientificName": "Elymus canadensis L.",
+        "lifespan": "Short-lived perennial",
+        "origin": "Native to North America",
+        "season": "Cool",
+        "characteristics": "Canada wildrye is a native, cool-season, perennial bunchgrass that can grow to 5 ft tall and is recognized by its broad, waxy leaves and long, nodding seedheads with curving, bristly awns. It establishes rapidly and is particularly useful as an early-successional species in native grass mixtures or reclamation work. Canada wildrye provides good quality, fairly palatable forage early in the growing season and has good seedling vigor, allowing it to provide ground cover and forage quickly. However, it is relatively short-lived and is not highly competitive with more aggressive perennial grasses. As a hay crop, it is best harvested during late boot/early heading stage. Canada wildrye is better suited as a component of a native forage or restoration mixture than it would be as a pasture grass.",
+        "soil": "Adapted to coarse-textured sandy, gravelly, and rocky soils; shade tolerant.",
+        "precipitation": "Prefers areas with 20-45 in. rainfall annually, or can perform in areas with less rain if adequate soil moisture (stream banks, etc.).",
+        "temperature": "Winter hardy and good shade tolerance.",
+        "pH": "Moderately salt tolerant; prefers pH 5.0-7.9.",
+        "forageValue": "Good quality forage early in the growing season, but inferior forage after maturity. It is fairly palatable to most livestock, has a good energy level, but is low in crude protein.",
+        "idealSeasonOfUse": "Best used for early-season grazing before maturity. Yield decreases in response to grazing.",
+        "establishment": {
+            "season": "Spring or fall.",
+            "rate": "6.5\u201310 lb PLS/ac.",
+            "depth": "1/4\u20131/2 in.",
+            "methods": "Use a firm, weed-free seedbed. Use de-awned seeds if possible. A native-grass drill with picker wheels is preferred because awned seed can flow poorly; broadcast seeding is possible where drilling is impractical, but culti-packing is recommended to ensure good seed to soil contact."
+        }
+    },
+    "Tall Fescue": {
+        "scientificName": "Schedonorus arundinaceus (Schreb.) Dumort.",
+        "synonyms": "Festuca arundinacea Schreb., Lolium arundinaceum (Schreb.) S.J. Darbyshire",
+        "lifespan": "Perennial",
+        "origin": "Introduced; native to Europe and Asia",
+        "season": "Cool",
+        "characteristics": "Deep-rooted bunchgrass. Leaves are broad, flat, smooth and shiny on the underside with pronounced ribs on upper surface. Stems are 3-4 ft tall with a nodding panicle that is 4-12 in. long.",
+        "soil": "Can grow in low fertility soils but better adapted to fertile conditions.",
+        "precipitation": "Does best in 16 in. or more of annual precipitation.",
+        "temperature": "Higher resistance to lower temperatures compared to other cool-season grasses. Optimal temperature range of 60\u00b0F to 75\u00b0F.",
+        "pH": "5.5-7.0.",
+        "forageValue": "Average crude protein value of 10.5% and total digestible nutrients of 56.9%. Not recommended for dairy cows due to possible contamination with fungal endophytes (unless endophyte-free or novel 'friendly' endophyte varieties are used).",
+        "idealSeasonOfUse": "Highly palatable in April, May, early June and fall. Livestock show reluctance to consumption during June, July and August. Excellent for late-fall stockpiling and winter grazing because leaf tissues retain sugars and stay green after frost.",
+        "toxicities": "Endophyte fungus (Epichlo\u00eb coenophiala). Ergot alkaloids produced by the fungus cause fescue toxicosis, fescue foot, and summer slump in cattle. Maintaining a legume with the fescue dilutes the level of ingested endophyte toxins by livestock.",
+        "establishment": {
+            "season": "Plant in winter or early spring.",
+            "rate": "12-20 lb/ac. Recommended lower seeding rate when seeding with forage legume.",
+            "depth": "1/4 to 1/2 in.",
+            "methods": "Drill, hydroseeding, and broadcast."
+        }
+    },
+    "Creeping Meadow Foxtail": {
+        "scientificName": "Alopecurus arundinaceus Poir.",
+        "lifespan": "Perennial",
+        "origin": "Introduced; native to Europe and Asia",
+        "season": "Cool",
+        "characteristics": "Sod-forming grass with strong rhizomes. Averages 3-5 ft tall. Moderately drought tolerant. Tops of leaves are smooth and bottom sides are rough. Spike inflorescences 1.5-4 in. long. Florets are 0.01-0.08 in. long, turning dark brown or black at maturity. Creeping foxtail greens up earlier in spring than almost all other cultivated cool-season grasses.",
+        "soil": "Prefers moist clayey soils, but can grow in a wide range of soil types with proper water.",
+        "precipitation": "18 in. or more annual precipitation, excellent drought tolerance once established.",
+        "temperature": "Extremely winter hardy with studies showing it surviving in areas with less than 30 frost-free days.",
+        "pH": "Tolerates strongly acidic to slightly alkaline soils.",
+        "forageValue": "Excellent.",
+        "idealSeasonOfUse": "Can be used all forage season, does not undergo summer dormancy.",
+        "establishment": {
+            "season": "Plant in fall or spring, allow at least 6-8 weeks for establishment before first freeze.",
+            "rate": "2-4 lb/ac in drilling; 5-8 lb/ac in broadcast.",
+            "depth": "1/8-1/4 in., no deeper than 1/2 in.",
+            "methods": "Irrigated fields can be seeded in early-mid spring or late summer, or in fall around early-late September to allow 6-8 weeks before freeze. In non-irrigated fields, plant in winter or early spring."
+        }
+    },
+    "Big Bluestem": {
+        "scientificName": "Andropogon gerardii Vitman",
+        "lifespan": "Perennial",
+        "origin": "Native",
+        "season": "Warm",
+        "characteristics": "Rhizomatous, sod-forming grass native to the tall grass prairie. Expresses bunchgrass characteristics in more arid areas. Easily identified by its blue coloration at the culm base and purple flower clusters. The 3-parted raceme inflorescence resembles a turkey foot. Leaf blades can reach 2 ft long and are flat with smooth undersides and rough on top. Big bluestem is widely spread across North America and found in USDA hardiness zones 4 - 9. Abundant in lowland prairies, areas with sandy soil, and overflow sites. Well adapted to low nutrient and low moisture prairies.",
+        "soil": "Prefers well-drained silt or silt loam soils. Does not tolerate heavy clays, wet bottomlands, deep sandy areas, and soils with high salinity or high lime.",
+        "precipitation": "Will survive in areas receiving 15 in. annual precipitation but is more common in areas receiving at least 18 in. April-May precipitation is important for early season growth, however June and July showers are the biggest determining factor for forage production.",
+        "temperature": "55\u00b0F required to break dormancy. Optimal range is 80-90\u00b0F.",
+        "pH": "> 5.5.",
+        "forageValue": "High-quality forage, reaching crude protein levels of 12.9% during peak production in the summer, then tapering to 7% or less during the fall. Graze at the boot stage and leave 8 in. of stubble. Rotational grazing is recommended to improve utilization.",
+        "idealSeasonOfUse": "Summer grazing, best when cool-season grasses are entering the dormancy phase.",
+        "establishment": {
+            "season": "Early Spring.",
+            "rate": "Broadcast or drill 7-12 lb PLS/ac.",
+            "depth": "1/4 to 1/2 inches.",
+            "methods": "Provide a well-prepared, weed-free seedbed where possible. It can also be established in no-till situations. When drilling, use debearded seed unless the drill has a chaffy seed box. For broadcast applications, a packer should be used. Do not apply nitrogen fertilizer unless competition from weeds is not expected. Under good management, stands can be maintained for up to 20 years."
+        }
+    },
+    "Sand Bluestem": {
+        "scientificName": "Andropogon hallii Hack.",
+        "lifespan": "Perennial",
+        "origin": "Native",
+        "season": "Warm",
+        "characteristics": "Robust perennial bunch grass reaching 3-6 feet tall. Culms are solid, grooved on one side, and have a J-shaped base. Leaves arise from the base, are flat to slightly rolling, and blue-green in color. In fall and winter, the entire plant turns coppery orange to reddish-bronze color. Slender finger-like seed spikes are covered with dense golden-yellow hairs, giving rise to the common name \u2018turkeyfoot\u2019. Typically, it is more drought tolerant than big bluestem. Geographical boundaries span from eastern Montana to southwestern Minnesota and from North Dakota to central Texas.",
+        "soil": "Well adapted to coarse, sandy or sandy loam soils. Does not tolerate heavy clay soil.",
+        "precipitation": "14-30 in. annual precipitation.",
+        "temperature": "Tolerant of winter temperatures down to -38 \u00b0F.",
+        "pH": "5.6-8.4, low salinity tolerance.",
+        "forageValue": "Excellent palatability while maintaining high yields.",
+        "idealSeasonOfUse": "Nutritious and palatable for all livestock classes from mid to late summer. Preferred over big bluestem in drier, sandier settings. Quality declines significantly with maturity. Leave 6 in. of stubble to maintain stand longevity and ensure recovery. It is best in native plant mixes and not recommended for hay.",
+        "establishment": {
+            "season": "Spring.",
+            "rate": "6-12 lb PLS/ac.",
+            "depth": "1/4 to 1/2 inches.",
+            "methods": "Drilling preferred; broadcasting produces variable results. Prepare a clean seedbed to reduce competition and avoid nitrogen fertilizer applications."
+        }
+    },
+    "Little Bluestem": {
+        "scientificName": "Schizachyrium scoparium (Michx.) Nash",
+        "lifespan": "Perennial",
+        "origin": "Native",
+        "season": "Warm",
+        "characteristics": "Typically 1-3 feet tall with slightly flattened culms. Leaf blades smooth to hairy, 2-12 inches long, folded and sometimes rolled inward. Raceme inflorescence with twisted awns. Bunchgrass with short rhizomes appearing with sufficient moisture. Significant variability in traits across environments. Widespread adaptability, found across Canada and the United States. Prefers dry upland sites including ridges, hilltops, and steep slopes.",
+        "soil": "Widely adapted to soils ranging from sandy to clay-loam. Can tolerate high lime, sub-irrigated, shallow, and rocky soils.",
+        "precipitation": "10-40 inches of annual precipitation.",
+        "temperature": "Active in late spring, growth stage progression correlated to growing season length.",
+        "pH": "5.0 \u2013 8.4.",
+        "forageValue": "Good to fair quality in vegetative stages for horses and cattle, poor palatability for sheep and goats. Crude protein 12-14% when vegetative reducing to as low as 4% during mid to late summer.",
+        "idealSeasonOfUse": "Spring to early summer grazing when quality is highest. Leave 3-4 inches of stubble to preserve stand longevity.",
+        "establishment": {
+            "season": "Early Spring.",
+            "rate": "Drill 4-5 lb. PLS/ac with no more than 8 inches row spacing.",
+            "depth": "1/4 to 1/2 inches.",
+            "methods": "Drill into a firm, well-prepared weed-free seedbed. Debeard or use a chaffy seed box to maintain seed flow. New seedings are slow to establish."
+        }
+    },
+    "Switchgrass": {
+        "scientificName": "Panicum virgatum L.",
+        "lifespan": "Perennial",
+        "origin": "Native",
+        "season": "Warm",
+        "characteristics": "Ranges from 3-10 feet tall. Scaly rhizomes. Possess hairy ligules. Leaves have a prominent midrib, are hairless and can reach 30 inches in length. Panicle inflorescence featuring a fertile floret producing a brightly colored spikelet (yellow, orange, red, or purple) at the end of each branch. Two distinct ecotypes of switchgrass exist, upland and lowland. Lowland types are taller, less cold tolerant, and prefer wet soils. Upland types are found in drier soils and are more cold-tolerant. Found across the Great Plains and moderately adaptable to a variety of environmental conditions.",
+        "soil": "Tolerates sandy to clay-loam and dry to poorly drained soils with moderate salinity. Does not thrive in heavy soils.",
+        "precipitation": "Found in a wide range of precipitation zones. Select upland ecotypes for improved drought tolerance.",
+        "temperature": "Growth and maturity are reached more quickly than typical for most warm season grasses, typically reaching boot stage by late spring or early summer.",
+        "pH": "6-8.",
+        "forageValue": "Good quality hay/feed in late spring and early summer with crude protein values often reaching 14-20%. Grazing should begin when plants are 24 inches tall, preserving significant stubble (12 inches).",
+        "idealSeasonOfUse": "Late Spring and early summer. While yields increase later in the season, palatability declines sharply. Avoid late-season grazing to allow for adequate carbohydrate storage and increase over-wintering and spring green-up success. Saponins can cause photosensitization and liver damage when consumed by sheep, goats, or horses.",
+        "toxicities": "Saponins can cause photosensitization and liver damage when consumed by sheep, goats, or horses.",
+        "establishment": {
+            "season": "Early Spring, before the last frost.",
+            "rate": "Drill 4-6 lb PLS/ac, broadcast 8-10 lb PLS/ac.",
+            "depth": "1/4 to 1/2 inches.",
+            "methods": "Seed into a firm, well prepared, weed-free seedbed. Requires exposure to cold moist conditions after planting to trigger germination; seeding before the last frost is recommended. Improved success when planted as a monoculture. Apply nitrogen when switchgrass is taller than weeds at 30 to 50 pounds N/ac."
+        }
+    },
+    "Sideoats Grama": {
+        "scientificName": "Bouteloua curtipendula (Michx.) Torr.",
+        "lifespan": "Perennial",
+        "origin": "Native",
+        "season": "Warm",
+        "characteristics": "Bunchgrass with wide reaching fibrous roots between 2-4 ft. Can reach up to 3 ft tall. Flat leaf blades with hairs along the outer margin and banded across the ligule. Nodes are green to purple. Spikes (25 to 80) arranged on one side of seedhead with a slightly drooped appearance, thus earning common names as side-oats. Lemma contains short awns. It has two main varieties that differ in growth habit: B. c. var. curtipendula spreads by creeping rhizomes whereas B. c. var. caespitosa grows as distinct clumps.",
+        "soil": "Prefers medium to fine textured soil, tolerates sandy to clay soils. Found on dry slopes, ridges and rocky hillsides from 3000 to 8000 ft elevation.",
+        "precipitation": "12-20 inches. Moderate drought and shade tolerance.",
+        "temperature": "Adapted across intermountain and plains regions.",
+        "pH": "Better suited for alkaline and calcareous soils than acidic or neutral soils.",
+        "forageValue": "Valuable forage for livestock and wildlife of all kinds and classes.",
+        "idealSeasonOfUse": "Highly palatable while green and actively growing. Can be used as a spring, summer, and winter forage resource, though palatability and quality decline with maturity. Avoid close grazing, leaving at least 2 inches of stubble. Generally, not used for hay but can be incorporated into grass mixtures.",
+        "establishment": {
+            "season": "Late spring or dormant season seeding applications.",
+            "rate": "Drill 2.5-5 lb PLS/acre. Double rate for broadcast applications.",
+            "depth": "1/4 - 3/4 inches. Place seed deeper in coarse textured soils.",
+            "methods": "Plant into a firm, weed-free seedbed. A native grass or chaffy seed box equipped drill is preferred for uniform placement. Good soil moisture and protection from grazing during seedling stage improve establishment success."
+        }
+    },
+    "Red Clover": {
+        "scientificName": "Trifolium pratense L.",
+        "lifespan": "Biennial or short-lived perennial",
+        "origin": "Introduced; native to Asia Minor and southeastern Europe",
+        "season": "Cool",
+        "characteristics": "Two red clover variants are utilized in forage production: Medium (multi-cut) and Mammoth (single cut). Growth initiates from the crown. Stems are hollow, hairy and extend to 18 inches in medium and 24-30 inches in mammoth types. Leaves are pubescent, palmately trifoliate, and present a distinct inverted V-shaped watermark. Presents a tap root with lateral fibrous roots. Inflorescence is a red to pink compact raceme; florets are sessile, and each is a complete flower with all parts. Kidney-shaped seeds are enclosed inside a small pod. Excellent seedling vigor and good in pasture renovation settings. Extensively cultivated in northeast and northwest U.S. and used as winter annual in the southeastern U.S.",
+        "soil": "Best suited in well drained, loamy soils but can tolerate coarse to fine textured soils.",
+        "precipitation": "25 inches minimum annual precipitation. Not drought tolerant.",
+        "temperature": "Adapted to temperate regions with adequate moisture.",
+        "pH": "5.5-7.6. Moderate acidity and low salinity tolerance.",
+        "forageValue": "Excellent forage quality, however, typically lower than alfalfa.",
+        "idealSeasonOfUse": "Grazing, haying, or ensiling should occur between 25% to 50% bloom to maintain quality and yield. Leave at least 2 inches of stubble.",
+        "establishment": {
+            "season": "Early spring (April to mid-May) preferred. Late summer and fall seedings can be successful if moisture is adequate and at least 6 weeks remain before first hard freeze.",
+            "rate": "8-12 lb PLS/ac or 3-8 when mixed.",
+            "depth": "1/8 - 1/4 inch.",
+            "methods": "Drill into firm, weed-free soil. Consider overseeding into established grass fields when mixing. Inoculate with proper Rhizobium prior to seeding (Rhizobium leguminosarum bv. trifolii)."
+        }
+    },
+    "White Clover": {
+        "scientificName": "Trifolium repens L.",
+        "lifespan": "Perennial",
+        "origin": "Introduced; native to Europe",
+        "season": "Cool",
+        "characteristics": "Prostrate legume that spreads through stolons. Fibrous roots extending from stolons are shallow, rarely exceeding 2 ft in depth. Palmately trifoliate leaflets display a watermark in the lower 1/4 of the leaf. Inflorescences made up of 40 to 100 white to pink florets and borne on long peduncles.",
+        "soil": "Best in clay or silt soils with ample moisture, lime, phosphorus, and potassium. Will tolerate sandy soils if the water table is high or irrigation is provided. Well suited to shallow soils.",
+        "precipitation": "Shallow rooting structures require consistent access to moisture. Exhibits very poor drought tolerance.",
+        "temperature": "Thrives in cool, moist climates.",
+        "pH": "5.2-8.0.",
+        "forageValue": "Highly palatable for all classes of livestock. Often included in grass mixes to reduce bloat risk.",
+        "idealSeasonOfUse": "When in a mixture with grass, white clover should be managed to be roughly 20-30% (not exceeding 50%) of the mixture to prevent frothy bloat. To keep this ratio, white clover should be grazed in 15\u201330 day rotations when it reaches 6 inches tall, leaving 2 inches of stubble.",
+        "establishment": {
+            "season": "Early mid spring; fall seedings can occur if irrigated and 6 weeks before killing frost.",
+            "rate": "Drill at 4 lb PLS/ac alone or 1 lb PLS/ac in grass/legume mixtures.",
+            "depth": "No more than 1/4 inch.",
+            "methods": "Drill into a firm, well prepared, weed-free seedbed. Inoculate with the correct Rhizobium prior to seeding (Rhizobium leguminosarum bv. trifolii). In grass mixtures, grass is often drilled first and white clover is overseeded following stand establishment."
+        }
+    },
+    "Alsike Clover": {
+        "scientificName": "Trifolium hybridum L.",
+        "lifespan": "Short-lived Perennial",
+        "origin": "Introduced; native to Sweden",
+        "season": "Cool",
+        "characteristics": "Prostrate legume demonstrating a non-creeping growth habit similar to red clover. However, unlike red clover, alsike clover does not develop crescent shaped watermarks on its trifoliate leaflets. Leaves have distinct toothed margins and are palmate. Long, hollow, and thin shoots originate from the crown. Presents white to pale-pink raceme inflorescence. Can reach heights of 2-4 feet.",
+        "soil": "Prefers silty clay loams with sufficient moisture. Can grow in soils that are too acidic for red clover (pH < 6.0).",
+        "precipitation": "Requires 18 inches of annual precipitation, tolerance of moist soils with occasional flooding.",
+        "temperature": "Very cold hardy.",
+        "pH": "5.6-7.5.",
+        "forageValue": "Highly palatable, used for hay or grazing for all classes of livestock. Often mixed with grasses like timothy to reduce supplemental nitrogen applications and reduce bloat risk. Lower productivity than other clover varieties. Photosensitization and liver damage (trifoliosis) have been reported in animals (especially horses) that graze alsike clover.",
+        "idealSeasonOfUse": "Harvest when in bloom. Grazing should occur after 6 inches of accumulated growth, leaving at least 2 inches of stubble.",
+        "toxicities": "Photosensitization and liver damage (trifoliosis) have been reported in animals (especially horses) that graze alsike clover.",
+        "establishment": {
+            "season": "Early mid spring or fall planting if sufficient moisture is present and 6 weeks remain before the first killing frost.",
+            "rate": "Drill at 3 lb PLS/ac or 0.75 lb PLS/ac in grass/legume mixtures.",
+            "depth": "No more than 1/4 inch.",
+            "methods": "Drill seed into a firm, well prepared, and weed-free seedbed. Inoculate with the correct Rhizobium prior to seeding (Rhizobium leguminosarum bv. trifolii). It is common to overseed alsike clover into established grass stands, as opposed to mixing grass and clover seed together."
+        }
+    },
+    "Alfalfa": {
+        "scientificName": "Medicago sativa L.",
+        "lifespan": "Perennial",
+        "origin": "Introduced; native to southwestern Asia",
+        "season": "Cool",
+        "characteristics": "Upright growth reaching heights of 23-35 inches. Crowns produce 5-25 stems. Prominent taproot with majority of fibrous roots (60-70%) found in the upper 6 inches of soil where nodules form. Compact raceme inflorescence producing purple, white, or yellow flowers depending on cultivar (see falcata for information on yellow blossomed alfalfa). Palmately trifoliate leaves are oblong and glabrous; some varieties demonstrate multifoliate expression. Spiral shaped seed pods contain 10-20 seeds. Stands maintain high levels of productivity for 3-6 years but will begin to thin with age. Breeding efforts have resulted in the release of varieties suited to a wide range of conditions.",
+        "soil": "Requires well drained soil, not tolerant of flooding or waterlogging.",
+        "precipitation": "Generally requires 18-36 inches annual precipitation; however, drought tolerant varieties are available.",
+        "temperature": "Check variety winterhardiness (Fall Dormancy rating 1\u20134 recommended for Wyoming/Intermountain West).",
+        "pH": "6.5-7.5 and salinity tolerance low to moderate (variety dependent). Liming often required to neutralize soils.",
+        "forageValue": "Exceptional combination of yield and quality traits. Forage quality indices use alfalfa as the standard for comparison. Adaptable to a wide range of quality needs including dairy, beef, sheep, and other livestock applications. High bloat risk (frothy bloat) in grazing applications, especially for pre-bloom alfalfa when fiber concentrations are low and digestibility is very high. Bloat preventative blocks (poloxalene) or grazing mature/mixed stands reduces hazard.",
+        "idealSeasonOfUse": "Season of use and management vary by application. In Wyoming, dryland crops are harvested between mid-June and the beginning of July. Irrigation allows for extended first cutting growth, with first cutting occurring at the beginning of July and subsequent cuts taken approximately every 28-33 days. When fall (pre-dormant) grazing is available, ensure that alfalfa has time to recover as carbohydrate storage is necessary to ensure winter survival and rapid spring green up.",
+        "establishment": {
+            "season": "Plant in spring, late summer or early fall in dryland applications. High level of flexibility when irrigated.",
+            "rate": "12-25 lb PLS/ac. Seed is often coated, significantly reducing purity; stand density will be insufficient if pure live seed (PLS) is not calculated. 20 lb/ac is standard.",
+            "depth": "Broadcast to 1/4 inches.",
+            "methods": "Requires a firm, well-prepared, weed-free seedbed. Suitable for conventional, no-till, and broadcast applications. Inoculate with proper Rhizobium prior to planting (Sinorhizobium meliloti). Applications of phosphorus, potassium, and micronutrients will greatly improve yields and stand longevity. Do not attempt to thicken an aged alfalfa stand, as autotoxic chemicals will cause mortality to alfalfa seedlings. Consider rotating to an alternative crop or inter-seeding perennial grasses when thinning occurs."
+        }
+    },
+    "Yellow-Flowered Alfalfa": {
+        "scientificName": "Medicago sativa ssp. falcata (L.) Arcang.",
+        "lifespan": "Perennial",
+        "origin": "Introduced; native to Siberia",
+        "season": "Cool",
+        "characteristics": "Yellow blossom alfalfa can reach 35 inches tall. Multiple stems arise from a thick woody crown. Exhibits a more prostrate or bowl-shaped growth form than traditional alfalfa. Leaves are pinnately trifoliate and hairy. Pods are curved (falcate), i.e., sickle shaped rather than spiraling. The root system is typically more fibrous than conventional alfalfa and crowns are set deep below the soil surface, protecting it from hoof trampling and extreme winter cold. Particularly well adapted to cold winters and low precipitation.",
+        "soil": "Performs well with medium textured soil.",
+        "precipitation": "More tolerant of low precipitation than purple blossom alfalfas.",
+        "temperature": "Deep-set crowns protect it from extreme winter cold and hoof action.",
+        "pH": "6-8.",
+        "forageValue": "Provides good quality forage for livestock.",
+        "idealSeasonOfUse": "Can be used as hay, silage, pasture, and has more stockpiling potential than conventional alfalfa. Intermediate flowering habits result in fewer cuttings per year than traditional alfalfa, though it can be utilized in similar seasons. Often used in rangeland or extensively managed pasture settings, as stands last far longer than in conventional alfalfa.",
+        "establishment": {
+            "season": "Spring or late summer.",
+            "rate": "12-25 lb PLS/ac.",
+            "depth": "Broadcast to 1/4 inches.",
+            "methods": "Established using the same methods as conventional alfalfa."
+        }
+    },
+    "Sainfoin": {
+        "scientificName": "Onobrychis viciifolia Scop.",
+        "lifespan": "Perennial",
+        "origin": "Introduced; native to south central Asia",
+        "season": "Cool",
+        "characteristics": "Non-bloating legume with a deep tap root with many lateral fine roots. Typically, 8 to 36 inches tall. Hollow, soft stem appears coarse but is palatable. Large pinnate compound leaves with 11-29 leaflets. The inflorescence is composed of 20-50 pink-red flowers arranged in a compact raceme. Singular seeds are highly veined and contained within a tough, fibrous pod.",
+        "soil": "Well-adapted to deep, well-drained soils ranging from medium to coarse textures, found at elevations up to 6000 ft.",
+        "precipitation": "Annual precipitation of 13 inches or more. Less drought tolerant than alfalfa.",
+        "temperature": "Cold hardy perennial.",
+        "pH": "6.6-8, will establish in calcareous soils, but exhibits low salinity tolerance.",
+        "forageValue": "Capable of producing similar quality as alfalfa but with lower yields, highly palatable to cattle, sheep, and wildlife; contains condensed tannins that bind soluble proteins, completely preventing pasture bloat while boosting bypass protein digestion.",
+        "idealSeasonOfUse": "Used for hay and pasture. Target 50-100% bloom for the initial cutting; regrowth potential varies greatly by variety. Avoid grazing below 8 inches.",
+        "establishment": {
+            "season": "Spring planting preferred. Will tolerate fall plantings, but emergence may be reduced.",
+            "rate": "14-20 lb PLS/ac for dryland applications increasing to 25-34 lb. when irrigated.",
+            "depth": "1/4 - 3/4 inches.",
+            "methods": "Plant into a firm, weed-free seedbed and inoculate with the proper Rhizobium before planting (requires species-specific Mesorhizobium ciceri/sainfoin strain; alfalfa inoculant is ineffective). First year weed control is critical. Sainfoin should not be mixed with aggressive grass. Alternate-row seeding can help reduce competition."
+        }
+    },
+    "Birdsfoot Trefoil": {
+        "scientificName": "Lotus corniculatus L.",
+        "lifespan": "Perennial",
+        "origin": "Introduced; native to Eurasia",
+        "season": "Cool",
+        "characteristics": "Non-bloating legume exhibiting prostrate, ascending, or erect growth habits, but most often is erect and can reach 2-3 feet in height. Thin stems can induce lodging. Leaves are compound containing 5 leaflets (pinnate trifoliate with 2 stipule-like basal leaflets). Inflorescence is an umbellar, whorled cluster of yellow flowers. Seed pods are cylindrical resembling a bird claw. Thick tap root with branched fibrous roots extending near the soil surface.",
+        "soil": "Tolerant of low and moderately fertile soils with poor drainage and slight acidity.",
+        "precipitation": "Requires 20 inches of annual precipitation.",
+        "temperature": "Winter hardy, but midsummer planting is risky unless soil moisture is good.",
+        "pH": "5.5-7.5. Slight salinity tolerance.",
+        "forageValue": "High nutritive content and digestibility. It contains special compounds (condensed tannins) that make it non-bloating. Well suited as a high protein grazing option in irrigated pastures and mixes. Lower yield than comparable legumes. Growth habits are known to cause issues when haying.",
+        "idealSeasonOfUse": "Tolerant of heavy grazing during spring and summer. Allow plants to reach 8 inches and leave 4 inches of stubble. Allow 24-38 days between grazing events. Fall grazing can delay or prevent carbohydrate storage needed for winter survival, spring green-up, and stand longevity.",
+        "establishment": {
+            "season": "Late winter or early spring.",
+            "rate": "8-10 lb PLS/ac, or 10-18 for broadcast applications.",
+            "depth": "0-1/4 inches.",
+            "methods": "Plant into a firm, well-prepared, and weed-free seedbed. Inoculate with proper Rhizobium before planting (requires specific Mesorhizobium loti inoculant). Light packing after planting is recommended when broadcast. Slow establishment makes establishment-year weed control critical. Midsummer planting is risky unless soil moisture is good."
+        }
+    },
+    "Cicer Milkvetch": {
+        "scientificName": "Astragalus cicer L.",
+        "lifespan": "Perennial",
+        "origin": "Introduced; native to Europe",
+        "season": "Cool",
+        "characteristics": "Non-bloating legume reaching up to 4 feet tall. Erect, hollow stems present early becoming decumbent and trailing during later growth stages. Possesses 10-13 pinnately compound leaves, 4-8 inches long with sparse hairs on the underside. Flowers are pale yellow to white forming a compact raceme with 15-60 flowers. Inflated and bladder-like seed pods turn dark with maturity and contain approximately 12 seeds. Strong, creeping roots with a short thick tap root and vigorous rhizomes that form an exceptionally durable, long-lived sod resistant to intense trampling.",
+        "soil": "Performs well on moderately coarse soils but tolerant of other textures.",
+        "precipitation": "18-35 inches.",
+        "temperature": "Very cold hardy.",
+        "pH": "6-8, moderate salt tolerance.",
+        "forageValue": "Excellent forage quality and non-bloating; maintains green leaves and nutritional value into late fall and early winter much longer than alfalfa.",
+        "idealSeasonOfUse": "Used for hay or pasture. Limited to two cuttings per season due to slow regrowth. Target 10% bloom for first cutting, allowing the remainder of the growing season to pass prior to a second harvest. Grazing tolerance begins when plants reach 8-12 inches, leaving 4 inches of stubble.",
+        "establishment": {
+            "season": "Spring or fall.",
+            "rate": "7 lb PLS/ac reducing to 5 lb. when mixed.",
+            "depth": "1/2 to 3/4 inches.",
+            "methods": "Drill into a firm, weed-free seedbed. Inoculate with proper Rhizobium prior to seeding (specific Astragalus cicer rhizobial strain). Moderate scarification is needed to improve germination because of its hard seed coat. Planting in an alternate row reduces shade competition in cicer milkvetch mixtures."
+        }
+    }
 };
 
-    /* =====================================================
-       3. ROUTING & RENDERING LOGIC
-       ===================================================== */
     function speciesSlug(name) {
       return name
         .toLowerCase()
@@ -683,93 +1103,146 @@
         .replace(/^-|-$/g, "");
     }
 
-    const allSpecies = forageGroups.flatMap(function (group) {
-      return group.names.map(function (name) {
+    const allSpecies = forageGroups.flatMap(function(group) {
+      return group.names.map(function(name) {
         return {
           name: name,
-          groupId: group.id,
           category: group.title,
-          defaultSeason: group.defaultSeason,
-          slug: speciesSlug(name)
+          slug: speciesSlug(name),
+          hasFullData: !!speciesData[name]
         };
       });
     });
 
     const selectedSlug = new URLSearchParams(window.location.search).get("species");
 
-    if (selectedSlug) {
-      /* ── Render ForAgLab Individual Species Page ── */
+    if (selectedSlug !== null) {
       document.getElementById("fs-directory").hidden = true;
       document.getElementById("fs-profile").hidden = false;
 
-      const item = allSpecies.find(function (s) {
-        return s.slug === selectedSlug;
+      const species = allSpecies.find(function(item) {
+        return item.slug === selectedSlug;
       });
 
-      if (item) {
-        const data = speciesProfiles[item.name] || {};
-        const pendingText = "Detailed profile information for " + item.name + " will be added soon.";
+      if (species) {
+        const data = speciesData[species.name];
 
-        document.title = item.name + " | Forage Species | ForAgLab";
-        document.getElementById("fs-profile-category").textContent = item.category;
-        document.getElementById("fs-profile-title").textContent = item.name;
+        document.title = species.name + " | Forage Species | ForAgLab";
+        document.getElementById("fs-profile-title").textContent = species.name;
+        document.getElementById("fs-profile-category").textContent = species.category;
 
-        document.getElementById("fs-scientific-name").textContent = data["scientificName"] || "To be added";
-        document.getElementById("fs-authority").textContent = data["authority"] || "To be added";
-        document.getElementById("fs-lifespan").textContent = data["lifespan"] || "To be added";
-        document.getElementById("fs-origin").textContent = data["origin"] || "To be added";
-        document.getElementById("fs-season").textContent = data["season"] || "To be added";
-        document.getElementById("fs-characteristics").textContent = data["characteristics"] || "To be added";
-        document.getElementById("fs-soil").textContent = data["soil"] || "To be added";
-        document.getElementById("fs-precipitation").textContent = data["precipitation"] || "To be added";
-        document.getElementById("fs-temperature").textContent = data["temperature"] || "To be added";
-        document.getElementById("fs-ph").textContent = data["ph"] || "To be added";
-        document.getElementById("fs-forageValue").textContent = data["forageValue"] || "To be added";
-        document.getElementById("fs-idealUse").textContent = data["idealUse"] || "To be added";
-        document.getElementById("fs-toxicities").textContent = data["toxicities"] || "To be added";
-        document.getElementById("fs-establishmentSeason").textContent = data["establishmentSeason"] || "To be added";
-        document.getElementById("fs-rate").textContent = data["rate"] || "To be added";
-        document.getElementById("fs-depth").textContent = data["depth"] || "To be added";
-        document.getElementById("fs-methods").textContent = data["methods"] || "To be added";
-        document.getElementById("fs-wyoming-note").textContent = "Species information will be reviewed and updated as profiles are developed.";
+        if (data) {
+          document.getElementById("fs-profile-scientific").textContent = data.scientificName || "";
 
-        const photoContainer = document.getElementById("fs-photo-container");
-        if (data.photos && data.photos.length > 0) {
-          photoContainer.innerHTML = data.photos
-            .map(function (p) {
-              return (
-                '<div class="fs-photo-card">' +
-                '<img src="' + p.src + '" alt="' + item.name + '">' +
-                '<div class="fs-photo-caption">' + (p.caption || item.name) + "</div>" +
-                "</div>"
-              );
-            })
-            .join("");
+          // Image filenames: lowercase species name, no spaces, followed by -1/-2.jpg.
+          // Keep any punctuation already present in the species name.
+          const photoBase = species.name.toLowerCase().replace(/\s+/g, "");
+          const gallery = document.getElementById("fs-profile-photos");
+          [1, 2].forEach(function(number) {
+            const filename = photoBase + "-" + number + ".jpg";
+            const figure = document.createElement("figure");
+            const image = document.createElement("img");
+            image.alt = species.name + " — photo " + number;
+            image.loading = "lazy";
+            image.decoding = "async";
+            const caption = document.createElement("figcaption");
+            caption.textContent = species.name + " — Photo " + number;
+            image.addEventListener("error", function() {
+              const placeholder = document.createElement("div");
+              placeholder.className = "fs-photo-placeholder";
+              placeholder.textContent = "Photo pending: " + filename;
+              image.replaceWith(placeholder);
+            }, { once: true });
+            image.src = "images/species/" + filename;
+            figure.append(image, caption);
+            gallery.appendChild(figure);
+          });
+
+          // Render metadata pills
+          const pillsContainer = document.getElementById("fs-profile-pills");
+          pillsContainer.innerHTML = "";
+          if (data.season) {
+            const p = document.createElement("span");
+            p.className = "fs-pill gold";
+            p.textContent = data.season + "-Season";
+            pillsContainer.appendChild(p);
+          }
+          if (data.lifespan) {
+            const p = document.createElement("span");
+            p.className = "fs-pill";
+            p.textContent = data.lifespan;
+            pillsContainer.appendChild(p);
+          }
+          if (data.origin) {
+            const p = document.createElement("span");
+            p.className = "fs-pill";
+            p.textContent = data.origin.split(";")[0];
+            pillsContainer.appendChild(p);
+          }
+
+          // Main body fields
+          document.getElementById("fs-profile-characteristics").innerHTML = "<p>" + (data.characteristics || "Information coming soon.") + "</p>";
+          document.getElementById("fs-profile-forage-value").textContent = data.forageValue || "N/A";
+          document.getElementById("fs-profile-season-use").textContent = data.idealSeasonOfUse || "N/A";
+
+          // Toxicity / Warning if present
+          const toxBox = document.getElementById("fs-profile-toxicity");
+          if (data.toxicities) {
+            toxBox.hidden = false;
+            toxBox.innerHTML = "<strong>Livestock Toxicity / Health Note:</strong> " + data.toxicities;
+          } else {
+            toxBox.hidden = true;
+          }
+
+          // Establishment
+          const est = data.establishment || {};
+          document.getElementById("fs-profile-est-season").textContent = est.season || "Spring or late summer.";
+          document.getElementById("fs-profile-est-rate").textContent = est.rate || "Consult local extension guidelines.";
+          document.getElementById("fs-profile-est-depth").textContent = est.depth || "1/4 to 1/2 in.";
+          document.getElementById("fs-profile-est-methods").textContent = est.methods || "Seed into a firm, weed-free seedbed.";
+
+          // Adaptations
+          document.getElementById("fs-profile-soil").textContent = data.soil || "Adapted to varied soil textures.";
+          document.getElementById("fs-profile-precip").textContent = data.precipitation || "Consult local guides.";
+          document.getElementById("fs-profile-temp").textContent = data.temperature || "Cold hardy.";
+          document.getElementById("fs-profile-ph").textContent = data.pH || "Neutral to mildly alkaline.";
+          document.getElementById("fs-profile-origin").textContent = data.origin || "Introduced or Native.";
+
         } else {
-          photoContainer.innerHTML =
-            '<div class="fs-photo-card">' +
-            '<div class="fs-photo-placeholder">' +
-            "Photograph coming soon" +
-            "</div></div>";
+          // Placeholder for remaining species
+          document.getElementById("fs-profile-scientific").textContent = "Agronomic Profile in Preparation";
+          document.getElementById("fs-profile-characteristics").innerHTML = "<p>A detailed fact sheet for <strong>" + species.name + "</strong> is currently being compiled by the Forage Agronomy Lab. Check back soon for full botanical descriptions, ecological adaptations, and management recommendations.</p>";
+          document.getElementById("fs-profile-forage-value").textContent = "Under review.";
+          document.getElementById("fs-profile-season-use").textContent = "Under review.";
+          document.getElementById("fs-profile-est-season").textContent = "Under review.";
+          document.getElementById("fs-profile-est-rate").textContent = "Under review.";
+          document.getElementById("fs-profile-est-depth").textContent = "Under review.";
+          document.getElementById("fs-profile-est-methods").textContent = "Under review.";
+          document.getElementById("fs-profile-soil").textContent = "Under review.";
+          document.getElementById("fs-profile-precip").textContent = "Under review.";
+          document.getElementById("fs-profile-temp").textContent = "Under review.";
+          document.getElementById("fs-profile-ph").textContent = "Under review.";
+          document.getElementById("fs-profile-origin").textContent = "Under review.";
         }
       } else {
         document.getElementById("fs-profile-title").textContent = "Species Not Found";
+        document.getElementById("fs-profile-characteristics").innerHTML = "<p>Please return to the directory and select a valid forage species.</p>";
       }
     } else {
-      /* ── Render Directory View ── */
+      // Build directory view
       const groupsContainer = document.getElementById("fs-groups");
-      let activeCategory = "all";
 
-      forageGroups.forEach(function (group) {
+      forageGroups.forEach(function(group) {
         const section = document.createElement("section");
         section.className = "fs-category";
         section.id = group.id;
-        section.dataset.group = group.id;
+        section.setAttribute("aria-labelledby", group.id + "-heading");
 
         const headingRow = document.createElement("div");
         headingRow.className = "fs-heading";
 
         const heading = document.createElement("h2");
+        heading.id = group.id + "-heading";
         heading.textContent = group.title;
 
         const count = document.createElement("span");
@@ -780,65 +1253,51 @@
         const list = document.createElement("ul");
         list.className = "fs-list";
 
-        group.names.forEach(function (name) {
-          const li = document.createElement("li");
-          const profile = speciesProfiles[name];
-          const sciSearch = profile && profile.scientificName ? profile.scientificName.toLowerCase() : "";
-          li.dataset.search = (name + " " + sciSearch).toLowerCase();
+        group.names.forEach(function(name) {
+          const item = document.createElement("li");
+          const slug = speciesSlug(name);
+          const hasData = !!speciesData[name];
 
-          const a = document.createElement("a");
-          a.href = "forage-species.html?species=" + encodeURIComponent(speciesSlug(name));
-          a.innerHTML =
-            "<span>" + name + "</span>" +
-            '<span class="fs-status-dot">' + (profile ? "View Profile →" : "→") + "</span>";
+          item.dataset.search = name.toLowerCase() + " " + (speciesData[name]?.scientificName?.toLowerCase() || "") + " " + (speciesData[name]?.characteristics?.toLowerCase() || "");
 
-          li.appendChild(a);
-          list.appendChild(li);
+          const link = document.createElement("a");
+          link.href = "forage-species.html?species=" + encodeURIComponent(slug);
+          link.innerHTML = (hasData ? "<span class='fs-badge-dot' title='Full Fact Sheet Available'></span>" : "") + name;
+
+          item.appendChild(link);
+          list.appendChild(item);
         });
 
         section.append(headingRow, list);
         groupsContainer.appendChild(section);
       });
 
-      function updateDirectoryFilter() {
+      function filterSpecies() {
         const query = document.getElementById("fs-search").value.trim().toLowerCase();
-        let totalVisible = 0;
+        let visibleTotal = 0;
 
-        document.querySelectorAll(".fs-category").forEach(function (section) {
-          const matchesTab = activeCategory === "all" || section.dataset.group === activeCategory;
-          let groupVisible = 0;
+        document.querySelectorAll(".fs-category").forEach(function(section) {
+          let visibleInGroup = 0;
 
-          section.querySelectorAll(".fs-list li").forEach(function (li) {
-            const matchesSearch = li.dataset.search.includes(query);
-            const showItem = matchesTab && matchesSearch;
-            li.hidden = !showItem;
-            if (showItem) groupVisible++;
+          section.querySelectorAll(".fs-list li").forEach(function(item) {
+            const matches = item.dataset.search.includes(query);
+            item.hidden = !matches;
+            if (matches) visibleInGroup++;
           });
 
-          section.hidden = groupVisible === 0;
-          section.querySelector(".fs-heading span").textContent = groupVisible + " species";
-          totalVisible += groupVisible;
+          section.hidden = visibleInGroup === 0;
+          section.querySelector(".fs-heading span").textContent = visibleInGroup + " species";
+          visibleTotal += visibleInGroup;
         });
 
         document.getElementById("fs-count").textContent =
-          "Showing " + totalVisible + " of " + allSpecies.length + " forage species";
-        document.getElementById("fs-no-results").hidden = totalVisible !== 0;
+          "Showing " + visibleTotal + " of " + allSpecies.length + " forage species";
+
+        document.getElementById("fs-no-results").hidden = (visibleTotal !== 0);
       }
 
-      document.getElementById("fs-search").addEventListener("input", updateDirectoryFilter);
-
-      document.querySelectorAll(".fs-filter-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          document.querySelectorAll(".fs-filter-btn").forEach(function (b) {
-            b.classList.remove("active");
-          });
-          btn.classList.add("active");
-          activeCategory = btn.dataset.filter;
-          updateDirectoryFilter();
-        });
-      });
-
-      updateDirectoryFilter();
+      document.getElementById("fs-search").addEventListener("input", filterSpecies);
+      filterSpecies();
     }
   </script>
 </body>
