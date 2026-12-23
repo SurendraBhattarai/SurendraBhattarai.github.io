@@ -8,29 +8,36 @@
 
   <meta
     name="description"
-    content="Explore forage grasses and legumes with the Forage Agronomy Lab at the University of Wyoming."
+    content="Botanical descriptions, ecological adaptation, and forage management profiles for grasses and legumes from the Forage Agronomy Lab at the University of Wyoming."
   >
 
   <!-- Existing website styles -->
   <link rel="stylesheet" href="css/style.css">
 
   <style>
-    /* Page-specific styles: scoped to avoid changing other pages. */
+    /* =====================================================
+       FORAGE SPECIES DIRECTORY & USU-STYLE SPECIES PROFILE
+       Scoped under .fs-page to harmonize with UW ForAgLab
+       ===================================================== */
     .fs-page {
       --fs-brown: #492f24;
+      --fs-brown-dark: #332018;
       --fs-gold: #ffc425;
-      --fs-paper: #faf8f2;
+      --fs-gold-soft: #fff6db;
+      --fs-paper: #faf8f3;
+      --fs-card: #ffffff;
       --fs-line: #ded8cb;
-      --fs-muted: #625b51;
+      --fs-muted: #5e564c;
+      --fs-green: #2d5a27;
 
-      max-width: 1150px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 56px 24px 80px;
-      color: #29251f;
+      padding: 48px 24px 84px;
+      color: #26221e;
+      font-family: inherit;
     }
 
-    .fs-page 
-[hidden] {
+    .fs-page [hidden] {
       display: none !important;
     }
 
@@ -40,99 +47,117 @@
       box-sizing: border-box;
     }
 
+    /* ── Header / Hero Banner ── */
     .fs-intro {
       border-top: 6px solid var(--fs-gold);
-      padding: 30px 0;
-      margin-bottom: 22px;
+      padding: 28px 0 20px;
+      margin-bottom: 24px;
     }
 
     .fs-eyebrow {
-      margin: 0 0 12px;
+      margin: 0 0 10px;
       color: var(--fs-brown);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
     }
 
     .fs-page h1 {
-      margin: 0 0 18px;
+      margin: 0 0 14px;
       color: var(--fs-brown);
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.5rem, 6vw, 4.5rem);
-      line-height: 1.08;
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      line-height: 1.12;
     }
 
     .fs-lead {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0;
       color: var(--fs-muted);
-      font-size: 1.1rem;
-      line-height: 1.75;
+      font-size: 1.08rem;
+      line-height: 1.7;
     }
 
+    /* ── Directory Search & Category Filter Bar ── */
     .fs-tools {
-      padding: 24px;
-      margin-bottom: 36px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px 24px;
+      align-items: end;
+      padding: 22px 24px;
+      margin-bottom: 28px;
       border: 1px solid var(--fs-line);
       background: var(--fs-paper);
+      border-radius: 6px;
     }
 
-    .fs-tools label {
+    .fs-search-wrap label {
       display: block;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--fs-brown);
     }
 
-    .fs-tools input {
+    .fs-search-wrap input {
       width: 100%;
-      min-height: 48px;
-      padding: 12px 14px;
-      border: 1px solid #978b78;
-      border-radius: 0;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 1px solid #b5ab9b;
+      border-radius: 4px;
       background: #fff;
-      color: #29251f;
+      color: #26221e;
       font: inherit;
     }
 
-    .fs-shortcuts {
+    .fs-filter-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px 24px;
-      margin-top: 18px;
+      gap: 8px;
     }
 
-    .fs-page a {
+    .fs-filter-btn {
+      padding: 10px 16px;
+      border: 1px solid var(--fs-brown);
+      border-radius: 4px;
+      background: #fff;
       color: var(--fs-brown);
-      text-underline-offset: 4px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .fs-page a:hover {
-      text-decoration-thickness: 2px;
+    .fs-filter-btn:hover {
+      background: var(--fs-gold-soft);
     }
 
-    .fs-page a:focus-visible,
-    .fs-page input:focus-visible {
-      outline: 3px solid var(--fs-brown);
-      outline-offset: 4px;
+    .fs-filter-btn.active {
+      background: var(--fs-brown);
+      color: #fff;
     }
 
     .fs-count {
-      margin: 0 0 28px;
+      margin: 0 0 24px;
       color: var(--fs-muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
+    /* ── Category Sections & Species Grid ── */
     .fs-category {
-      margin-bottom: 46px;
-      scroll-margin-top: 120px;
+      margin-bottom: 44px;
+      scroll-margin-top: 100px;
     }
 
     .fs-heading {
       display: flex;
+      justify-content: space-between;
       align-items: baseline;
       gap: 16px;
-      padding-bottom: 15px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
       border-bottom: 2px solid var(--fs-brown);
     }
 
@@ -140,19 +165,20 @@
       margin: 0;
       color: var(--fs-brown);
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-size: clamp(1.4rem, 2.5vw, 1.85rem);
     }
 
     .fs-heading span {
       color: var(--fs-muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 600;
       white-space: nowrap;
     }
 
     .fs-list {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0 28px;
+      gap: 10px 22px;
       margin: 0;
       padding: 0;
       list-style: none;
@@ -160,81 +186,282 @@
 
     .fs-list li {
       min-width: 0;
-      border-bottom: 1px solid var(--fs-line);
     }
 
     .fs-list a {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      min-height: 64px;
-      padding: 14px 4px;
-      font-weight: 600;
-      line-height: 1.5;
-      text-decoration: none;
-    }
-
-    .fs-list a::after {
-      content: "↗";
+      gap: 12px;
+      padding: 13px 16px;
+      border: 1px solid var(--fs-line);
+      border-left: 4px solid var(--fs-brown);
+      border-radius: 4px;
+      background: var(--fs-card);
       color: var(--fs-brown);
-      flex-shrink: 0;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
     }
 
     .fs-list a:hover {
-      background: var(--fs-paper);
-      text-decoration: underline;
+      background: var(--fs-gold-soft);
+      border-left-color: var(--fs-gold);
+      transform: translateY(-1px);
+    }
+
+    .fs-list a .fs-status-dot {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--fs-muted);
+      flex-shrink: 0;
+    }
+
+    /* =====================================================
+       USU-STYLE INDIVIDUAL SPECIES FACT SHEET VIEW
+       ===================================================== */
+    .fs-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--fs-line);
     }
 
     .fs-back {
-      display: inline-block;
-      margin-bottom: 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid var(--fs-brown);
+      border-radius: 4px;
+      background: #fff;
+      color: var(--fs-brown);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+
+    .fs-back:hover {
+      background: var(--fs-gold-soft);
+    }
+
+    .fs-print-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--fs-line);
+      border-radius: 4px;
+      background: var(--fs-paper);
+      color: var(--fs-brown);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .fs-print-btn:hover {
+      background: var(--fs-gold-soft);
+    }
+
+    /* Two-column USU fact-sheet layout:
+       Left = structured botanical & agronomic sections
+       Right = taxonomy summary card + image gallery */
+    .fs-sheet-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(290px, 1fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    /* Taxonomy Table at Top of Profile (matches USU header rows) */
+    .fs-taxonomy-box {
+      margin-bottom: 28px;
+      border: 1px solid var(--fs-line);
+      border-top: 4px solid var(--fs-brown);
+      border-radius: 4px;
+      background: var(--fs-paper);
+      overflow: hidden;
+    }
+
+    .fs-tax-row {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--fs-line);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .fs-tax-row:last-child {
+      border-bottom: none;
+    }
+
+    .fs-tax-label {
+      font-weight: 700;
+      color: var(--fs-brown);
+    }
+
+    .fs-tax-val {
+      color: #26221e;
+    }
+
+    .fs-tax-val em {
+      font-style: italic;
+    }
+
+    /* Main Content Sections (Description, Ecological Adaptations, Uses & Management) */
+    .fs-section-block {
+      margin-bottom: 30px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--fs-line);
+    }
+
+    .fs-section-block:last-child {
+      border-bottom: none;
+    }
+
+    .fs-section-block h2 {
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--fs-gold);
+      color: var(--fs-brown);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.45rem;
+    }
+
+    .fs-field {
+      margin: 0 0 12px;
+      line-height: 1.72;
+      font-size: 1rem;
+    }
+
+    .fs-field strong {
+      color: var(--fs-brown-dark);
+    }
+
+    /* Quick Attribute Badges (Life Span, Season, USDA Symbol) */
+    .fs-quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .fs-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--fs-gold-soft);
+      border: 1px solid #e6c86e;
+      color: var(--fs-brown-dark);
+      font-size: 0.86rem;
       font-weight: 700;
     }
 
-    .fs-profile-body {
-      max-width: 800px;
-      margin-top: 30px;
-      padding: 28px;
-      border-left: 5px solid var(--fs-gold);
-      background: var(--fs-paper);
-      line-height: 1.85;
+    /* Right Sidebar: Photo Gallery & Wyoming Quick Reference */
+    .fs-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
     }
 
-    .fs-profile-body p {
-      margin: 0;
-      white-space: pre-line;
-    }
-
-    .fs-empty {
-      padding: 24px;
+    .fs-photo-card {
       border: 1px solid var(--fs-line);
+      border-radius: 6px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .fs-photo-card img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: #eae5da;
+    }
+
+    .fs-photo-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+      padding: 24px;
+      background: var(--fs-paper);
+      color: var(--fs-muted);
+      text-align: center;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .fs-photo-caption {
+      padding: 10px 14px;
+      border-top: 1px solid var(--fs-line);
+      background: var(--fs-paper);
+      color: var(--fs-muted);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .fs-wy-box {
+      padding: 18px 20px;
+      border: 1px solid var(--fs-line);
+      border-left: 5px solid var(--fs-gold);
+      border-radius: 4px;
       background: var(--fs-paper);
     }
 
-    @media (max-width: 850px) {
+    .fs-wy-box h3 {
+      margin: 0 0 10px;
+      color: var(--fs-brown);
+      font-size: 1.05rem;
+    }
+
+    .fs-wy-box p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--fs-muted);
+    }
+
+    @media (max-width: 900px) {
+      .fs-tools {
+        grid-template-columns: 1fr;
+      }
+
       .fs-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .fs-sheet-grid {
+        grid-template-columns: 1fr;
       }
     }
 
     @media (max-width: 560px) {
       .fs-page {
-        padding: 32px 18px 56px;
+        padding: 32px 16px 56px;
       }
 
       .fs-list {
         grid-template-columns: 1fr;
       }
 
-      .fs-heading {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 8px;
+      .fs-tax-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
       }
+    }
 
-      .fs-tools {
-        padding: 18px;
+    @media print {
+      #header-placeholder,
+      #footer-placeholder,
+      .fs-breadcrumb {
+        display: none !important;
+      }
+      .fs-page {
+        padding: 0;
       }
     }
   </style>
@@ -246,223 +473,360 @@
   <div id="header-placeholder"></div>
 
   <main id="main-content" class="fs-page">
-    <!-- Species directory -->
+    <!-- ==========================================
+         VIEW 1: FORAGE SPECIES DIRECTORY (43 SPECIES)
+         ========================================== -->
     <div id="fs-directory">
       <header class="fs-intro">
-        <p class="fs-eyebrow">ForAgLab · Species Library</p>
+        <p class="fs-eyebrow">ForAgLab · University of Wyoming</p>
         <h1>Forage Species</h1>
         <p class="fs-lead">
-          Browse perennial forage grasses and legumes.
-          Select a species name to open its profile.
-          Descriptions will be added individually as they become available.
+          Explore cool-season perennial grasses, warm-season perennial grasses, and forage legumes.
+          Click any species name to view its botanical description, ecological adaptations, and management guide.
         </p>
       </header>
 
-      <div class="fs-tools" role="search" aria-label="Search forage species">
-        <label for="fs-search">Find a forage species</label>
-        <input
-          id="fs-search"
-          type="search"
-          placeholder="Search by species name..."
-          autocomplete="off"
-          aria-controls="fs-groups"
-        >
+      <div class="fs-tools" role="search" aria-label="Filter and search forage species">
+        <div class="fs-search-wrap">
+          <label for="fs-search">Search by common or scientific name</label>
+          <input
+            id="fs-search"
+            type="search"
+            placeholder="e.g., Smooth Bromegrass, Bromus inermis, Alfalfa..."
+            autocomplete="off"
+          >
+        </div>
 
-        <nav class="fs-shortcuts" aria-label="Species categories">
-          <a href="#cool-season-grasses">Cool Season Grasses</a>
-          <a href="#warm-season-grasses">Warm Season Grasses</a>
-          <a href="#legumes">Legumes</a>
-        </nav>
+        <div class="fs-filter-tabs" role="group" aria-label="Filter by category">
+          <button type="button" class="fs-filter-btn active" data-filter="all">All Species (43)</button>
+          <button type="button" class="fs-filter-btn" data-filter="legumes">Legumes</button>
+          <button type="button" class="fs-filter-btn" data-filter="cool-season-grasses">Cool-Season Grasses</button>
+          <button type="button" class="fs-filter-btn" data-filter="warm-season-grasses">Warm-Season Grasses</button>
+        </div>
       </div>
 
       <p id="fs-count" class="fs-count" role="status"></p>
 
       <div id="fs-groups"></div>
 
-      <p id="fs-no-results" class="fs-empty" hidden>
-        No species match your search. Try another name.
+      <p id="fs-no-results" class="fs-wy-box" hidden>
+        No forage species match your search. Try clearing the search box or switching categories.
       </p>
     </div>
 
-    <!-- Individual species profile -->
+    <!-- ==========================================
+         VIEW 2: USU-STYLE INDIVIDUAL SPECIES PROFILE
+         ========================================== -->
     <article id="fs-profile" hidden>
-      <a class="fs-back" href="forage-species.html">
-        ← All forage species
-      </a>
+      <div class="fs-breadcrumb">
+        <a class="fs-back" href="forage-species.html">← Back to All Forage Species</a>
+        <button type="button" class="fs-print-btn" onclick="window.print()">Print / Save Species Fact Sheet</button>
+      </div>
 
       <header class="fs-intro">
         <p id="fs-profile-category" class="fs-eyebrow"></p>
         <h1 id="fs-profile-title"></h1>
       </header>
 
-      <div class="fs-profile-body">
-        <p id="fs-profile-description"></p>
+      <div class="fs-sheet-grid">
+        <!-- Left Column: USU-Style Structured Text Sections -->
+        <div class="fs-sheet-main">
+          <!-- Nomenclature / Taxonomy Header Box -->
+          <div class="fs-taxonomy-box">
+            <div class="fs-tax-row">
+              <div class="fs-tax-label">Common Name(s):</div>
+              <div id="fs-common-names" class="fs-tax-val"></div>
+            </div>
+            <div class="fs-tax-row">
+              <div class="fs-tax-label">Scientific Name:</div>
+              <div id="fs-scientific-name" class="fs-tax-val"></div>
+            </div>
+            <div class="fs-tax-row">
+              <div class="fs-tax-label">Scientific Name Synonyms:</div>
+              <div id="fs-synonyms" class="fs-tax-val"></div>
+            </div>
+            <div class="fs-tax-row">
+              <div class="fs-tax-label">USDA Symbol:</div>
+              <div id="fs-symbol" class="fs-tax-val"></div>
+            </div>
+          </div>
+
+          <!-- Section 1: Description -->
+          <section class="fs-section-block">
+            <h2>Description</h2>
+            <div class="fs-quick-pills">
+              <span class="fs-pill">Life Span: <span id="fs-lifespan"></span></span>
+              <span class="fs-pill">Season: <span id="fs-season"></span></span>
+            </div>
+            <p class="fs-field">
+              <strong>Growth Characteristics:</strong>
+              <span id="fs-growth"></span>
+            </p>
+            <p class="fs-field">
+              <strong id="fs-flower-label">Seedhead / Inflorescence:</strong>
+              <span id="fs-seedhead"></span>
+            </p>
+            <p class="fs-field">
+              <strong>Leaves &amp; Stems:</strong>
+              <span id="fs-leaves"></span>
+            </p>
+          </section>
+
+          <!-- Section 2: Ecological Adaptations -->
+          <section class="fs-section-block">
+            <h2>Ecological Adaptations</h2>
+            <p id="fs-ecology" class="fs-field"></p>
+            <p class="fs-field">
+              <strong>Soils:</strong>
+              <span id="fs-soils"></span>
+            </p>
+            <p class="fs-field">
+              <strong>Associated Species:</strong>
+              <span id="fs-associated"></span>
+            </p>
+          </section>
+
+          <!-- Section 3: Uses and Management -->
+          <section class="fs-section-block">
+            <h2>Uses and Management</h2>
+            <p id="fs-management" class="fs-field"></p>
+          </section>
+        </div>
+
+        <!-- Right Column: Photos & Quick Notes -->
+        <aside class="fs-sidebar">
+          <div id="fs-photo-container"></div>
+
+          <div class="fs-wy-box">
+            <h3>Wyoming Forage Agronomy Note</h3>
+            <p id="fs-wyoming-note"></p>
+          </div>
+        </aside>
       </div>
     </article>
-
-    <noscript>
-      <p>
-        Please enable JavaScript to browse the species directory and profiles.
-      </p>
-    </noscript>
   </main>
 
   <div id="footer-placeholder"></div>
 
   <script>
-    /*
-     * SPECIES DIRECTORY
-     * Edit these lists to add, remove, or rename species.
-     */
-    const forageGroups = 
-[
+    /* =====================================================
+       1. MASTER LIST OF YOUR 43 FORAGE SPECIES BY CATEGORY
+       ===================================================== */
+    const forageGroups = [
+      {
+        id: "legumes",
+        title: "Legumes",
+        defaultSeason: "Cool/Warm-season Legume",
+        names: [
+          "Alfalfa",
+          "Alsike Clover",
+          "Birdsfoot Trefoil",
+          "Cicer Milkvetch",
+          "Red Clover",
+          "Sainfoin",
+          "Sweetclover",
+          "White Clover",
+          "Yellow-Flowered Alfalfa"
+        ]
+      },
       {
         id: "cool-season-grasses",
         title: "Cool Season Perennial Grasses",
-        names: 
-[
-          "Smooth Bromegrass",
-          "Meadow Bromegrass",
-          "Mountain Bromegrass",
-          "Orchardgrass",
-          "Timothy",
+        defaultSeason: "Cool-season",
+        names: [
           "Alpine Timothy",
+          "Canada Wildrye",
+          "Creeping Meadow Foxtail",
           "Crested Wheatgrass",
+          "Green Needlegrass",
+          "Indian Ricegrass",
+          "Intermediate Wheatgrass",
+          "Kentucky Bluegrass",
+          "Meadow Bromegrass",
+          "Meadow Fescue",
+          "Mountain Bromegrass",
+          "Needle and thread grass",
+          "Orchardgrass",
+          "Prairie Junegrass",
+          "Pubescent Wheatgrass",
+          "Russian Wildrye",
+          "Sandberg Bluegrass",
           "Siberian Wheatgrass",
           "Slender Wheatgrass",
-          "Intermediate Wheatgrass",
-          "Pubescent Wheatgrass",
-          "Thickspike Wheatgrass",
+          "Smooth Bromegrass",
           "Streambank Wheatgrass",
-          "Western Wheatgrass",
-          "Russian Wildrye",
-          "Canada Wildrye",
           "Tall Fescue",
-          "Meadow Fescue",
-          "Creeping Meadow Foxtail",
-          "Prairie Junegrass",
-          "Kentucky Bluegrass",
-          "Sandberg Bluegrass",
-          "Green Needlegrass",
-          "Needle and thread grass",
+          "Thickspike Wheatgrass",
+          "Timothy",
           "Weeping Alkaligrass",
-          "Indian Ricegrass"
+          "Western Wheatgrass"
         ]
       },
       {
         id: "warm-season-grasses",
         title: "Warm Season Perennial Grasses",
-        names: 
-[
-          "Big Bluestem",
-          "Sand Bluestem",
-          "Little Bluestem",
-          "Switchgrass",
-          "Indiangrass",
-          "Sideoats Grama",
+        defaultSeason: "Warm-season",
+        names: [
           "Alkali Sacaton",
-          "Buffalograss"
-        ]
-      },
-      {
-        id: "legumes",
-        title: "Legumes",
-        names: 
-[
-          "Red Clover",
-          "White Clover",
-          "Alsike Clover",
-          "Sweetclover",
-          "Alfalfa",
-          "Yellow-Flowered Alfalfa",
-          "Sainfoin",
-          "Birdsfoot Trefoil",
-          "Cicer Milkvetch"
+          "Big Bluestem",
+          "Buffalograss",
+          "Indiangrass",
+          "Little Bluestem",
+          "Sand Bluestem",
+          "Sideoats Grama",
+          "Switchgrass"
         ]
       }
     ];
 
-    /*
-     * SPECIES DESCRIPTIONS
-     *
-     * Add descriptions here later, using the exact species name.
-     * Backticks allow a description to span multiple lines.
-     *
-     * Example:
-     *
-     * "Alfalfa": `Your reviewed alfalfa description goes here.`,
-     *
-     * Separate entries with commas.
-     */
-    const forageDescriptions = {
+    /* =====================================================
+       2. USU-STYLE SPECIES PROFILES DATABASE
+       Copy the "Smooth Bromegrass" block below for each species
+       as you write its description. Any species not yet added
+       automatically displays clean placeholder fields.
+       ===================================================== */
+    const speciesProfiles = {
+      "Smooth Bromegrass": {
+        commonNames: "Smooth Bromegrass, Smooth Brome, Hungarian Brome",
+        scientificName: "Bromus inermis Leyss.",
+        synonyms: "Bromopsis inermis (Leyss.) Holub",
+        symbol: "BRIN2",
+        lifespan: "Perennial",
+        season: "Cool-season",
+        growthCharacteristics:
+          "An erect, leafy, long-lived perennial grass growing 1.5 to 3.5 feet tall. Strongly rhizomatous and commonly forms a dense sod. Initiates growth early in spring, flowers from May to July, and reproduces by seeds, tillers, and creeping rhizomes. Will regrow in autumn when soil moisture is adequate.",
+        seedhead:
+          "Compact to open panicle, 4 to 8 inches long, with branches arranged in whorls; spikelets are 0.75 to 1 inch long, slender, turning purplish-brown at maturity, containing 5 to 10 florets; lemmas are awnless or occasionally short awn-tipped.",
+        leaves:
+          "Leaf blades are flat, smooth (glabrous) to slightly pubescent, 8 to 15 inches long and 0.25 to 0.5 inch wide, frequently featuring a characteristic 'W' or 'M' watermark constriction across the blade. Sheaths are closed except near the collar; ligules are short (up to 1/8 inch), rounded, and membranous; auricles are absent.",
+        ecologicalAdaptations:
+          "Introduced from Eurasia and widely adapted across Wyoming and the Intermountain West at elevations from 3,500 to 10,000+ feet. Performs well under irrigation and on dryland sites receiving at least 15–16 inches of annual precipitation. Very winter-hardy and drought-persistent once established, though it does not tolerate prolonged flooding or high water tables.",
+        soils:
+          "Best adapted to fertile, deep, well-drained sandy loam to clay loam soils. Tolerates mildly alkaline conditions and low-to-moderate salinity.",
+        associatedSpecies:
+          "Commonly seeded in mixtures with alfalfa, sainfoin, cicer milkvetch, intermediate wheatgrass, or orchardgrass.",
+        usesAndManagement:
+          "Highly palatable forage for cattle, sheep, horses, and wildlife during spring and early summer. Forage nutritive value and palatability decline rapidly after heading, so hay harvests should target late boot to early heading. Because aggressive rhizomes cause stands to become 'sod-bound' and nitrogen-deficient after 3–4 years, regular nitrogen fertilization or interseeding with an adapted legume (such as alfalfa or sainfoin) is recommended to maintain yield.",
+        wyomingNote:
+          "In Wyoming hay and pasture systems, Smooth Bromegrass is valued for extreme winter survival and sod resilience, whereas Meadow Bromegrass is often preferred under irrigation where faster regrowth and less sod-binding are desired.",
+        photos: [
+          // Add your image paths here when ready, e.g.:
+          // { src: "images/species/smooth-brome-1.jpg", caption: "Smooth bromegrass panicle and foliage." }
+        ]
+      }
     };
 
+    /* =====================================================
+       3. ROUTING & RENDERING LOGIC
+       ===================================================== */
     function speciesSlug(name) {
       return name
         .toLowerCase()
-        .replace(/
-[^a-z0-9]+/g, "-")
+        .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "");
     }
 
-    const allSpecies = forageGroups.flatMap(function(group) {
-      return group.names.map(function(name) {
+    const allSpecies = forageGroups.flatMap(function (group) {
+      return group.names.map(function (name) {
         return {
           name: name,
+          groupId: group.id,
           category: group.title,
+          defaultSeason: group.defaultSeason,
           slug: speciesSlug(name)
         };
       });
     });
 
-    const selectedSlug =
-      new URLSearchParams(window.location.search).get("species");
+    const selectedSlug = new URLSearchParams(window.location.search).get("species");
 
-    if (selectedSlug !== null) {
-      // Open an individual species profile.
+    if (selectedSlug) {
+      /* ── Render USU-Style Individual Species Page ── */
       document.getElementById("fs-directory").hidden = true;
       document.getElementById("fs-profile").hidden = false;
 
-      const species = allSpecies.find(function(item) {
-        return item.slug === selectedSlug;
+      const item = allSpecies.find(function (s) {
+        return s.slug === selectedSlug;
       });
 
-      if (species) {
-        document.title =
-          species.name + " | Forage Species | ForAgLab";
+      if (item) {
+        const data = speciesProfiles[item.name] || {};
+        const pendingText = "Detailed profile information for " + item.name + " will be added soon.";
 
-        document.getElementById("fs-profile-title").textContent =
-          species.name;
+        document.title = item.name + " | Forage Species | ForAgLab";
+        document.getElementById("fs-profile-category").textContent = item.category;
+        document.getElementById("fs-profile-title").textContent = item.name;
 
-        document.getElementById("fs-profile-category").textContent =
-          species.category;
+        document.getElementById("fs-common-names").textContent = data.commonNames || item.name;
+        document.getElementById("fs-scientific-name").innerHTML = data.scientificName
+          ? "<em>" + data.scientificName + "</em>"
+          : "<em>To be added</em>";
+        document.getElementById("fs-synonyms").textContent = data.synonyms || "None listed / To be added";
+        document.getElementById("fs-symbol").textContent = data.symbol || "—";
 
-        document.getElementById("fs-profile-description").textContent =
-          forageDescriptions
-[species.name] ||
-          "Description coming soon. A detailed species profile will be added here.";
+        document.getElementById("fs-lifespan").textContent = data.lifespan || "Perennial";
+        document.getElementById("fs-season").textContent = data.season || item.defaultSeason;
+
+        document.getElementById("fs-flower-label").textContent =
+          item.groupId === "legumes" ? "Flowers & Pods:" : "Seedhead:";
+
+        document.getElementById("fs-growth").textContent = data.growthCharacteristics || pendingText;
+        document.getElementById("fs-seedhead").textContent = data.seedhead || pendingText;
+        document.getElementById("fs-leaves").textContent = data.leaves || pendingText;
+
+        document.getElementById("fs-ecology").textContent = data.ecologicalAdaptations || pendingText;
+        document.getElementById("fs-soils").textContent = data.soils || pendingText;
+        document.getElementById("fs-associated").textContent = data.associatedSpecies || pendingText;
+        document.getElementById("fs-management").textContent = data.usesAndManagement || pendingText;
+
+        document.getElementById("fs-wyoming-note").textContent =
+          data.wyomingNote ||
+          "Wyoming variety trial data, seeding rate recommendations, and local adaptation notes for " +
+            item.name +
+            " will be added here.";
+
+        const photoContainer = document.getElementById("fs-photo-container");
+        if (data.photos && data.photos.length > 0) {
+          photoContainer.innerHTML = data.photos
+            .map(function (p) {
+              return (
+                '<div class="fs-photo-card">' +
+                '<img src="' + p.src + '" alt="' + item.name + '">' +
+                '<div class="fs-photo-caption">' + (p.caption || item.name) + "</div>" +
+                "</div>"
+              );
+            })
+            .join("");
+        } else {
+          photoContainer.innerHTML =
+            '<div class="fs-photo-card">' +
+            '<div class="fs-photo-placeholder">' +
+            "<strong>Photograph Coming Soon</strong><br>" +
+            "Field and botanical identification photos for " + item.name + " will be displayed here." +
+            "</div>" +
+            '<div class="fs-photo-caption">Add images in <code>speciesProfiles["' +
+            item.name +
+            '"].photos</code></div>' +
+            "</div>";
+        }
       } else {
-        document.getElementById("fs-profile-title").textContent =
-          "Species not found";
-
-        document.getElementById("fs-profile-description").textContent =
-          "Please return to the directory and select a species.";
+        document.getElementById("fs-profile-title").textContent = "Species Not Found";
       }
     } else {
-      // Build the directory.
+      /* ── Render Directory View ── */
       const groupsContainer = document.getElementById("fs-groups");
+      let activeCategory = "all";
 
-      forageGroups.forEach(function(group) {
+      forageGroups.forEach(function (group) {
         const section = document.createElement("section");
         section.className = "fs-category";
         section.id = group.id;
-        section.setAttribute("aria-labelledby", group.id + "-heading");
+        section.dataset.group = group.id;
 
         const headingRow = document.createElement("div");
         headingRow.className = "fs-heading";
 
         const heading = document.createElement("h2");
-        heading.id = group.id + "-heading";
         heading.textContent = group.title;
 
         const count = document.createElement("span");
@@ -473,62 +837,65 @@
         const list = document.createElement("ul");
         list.className = "fs-list";
 
-        group.names.forEach(function(name) {
-          const item = document.createElement("li");
-          item.dataset.search = name.toLowerCase();
+        group.names.forEach(function (name) {
+          const li = document.createElement("li");
+          const profile = speciesProfiles[name];
+          const sciSearch = profile && profile.scientificName ? profile.scientificName.toLowerCase() : "";
+          li.dataset.search = (name + " " + sciSearch).toLowerCase();
 
-          const link = document.createElement("a");
-          link.href =
-            "forage-species.html?species=" +
-            encodeURIComponent(speciesSlug(name));
-          link.textContent = name;
+          const a = document.createElement("a");
+          a.href = "forage-species.html?species=" + encodeURIComponent(speciesSlug(name));
+          a.innerHTML =
+            "<span>" + name + "</span>" +
+            '<span class="fs-status-dot">' + (profile ? "View Profile →" : "→") + "</span>";
 
-          item.appendChild(link);
-          list.appendChild(item);
+          li.appendChild(a);
+          list.appendChild(li);
         });
 
         section.append(headingRow, list);
         groupsContainer.appendChild(section);
       });
 
-      function filterSpecies() {
-        const query = document
-          .getElementById("fs-search")
-          .value.trim()
-          .toLowerCase();
+      function updateDirectoryFilter() {
+        const query = document.getElementById("fs-search").value.trim().toLowerCase();
+        let totalVisible = 0;
 
-        let visibleTotal = 0;
+        document.querySelectorAll(".fs-category").forEach(function (section) {
+          const matchesTab = activeCategory === "all" || section.dataset.group === activeCategory;
+          let groupVisible = 0;
 
-        document.querySelectorAll(".fs-category").forEach(function(section) {
-          let visibleInGroup = 0;
-
-          section.querySelectorAll(".fs-list li").forEach(function(item) {
-            const matches = item.dataset.search.includes(query);
-            item.hidden = !matches;
-
-            if (matches) visibleInGroup++;
+          section.querySelectorAll(".fs-list li").forEach(function (li) {
+            const matchesSearch = li.dataset.search.includes(query);
+            const showItem = matchesTab && matchesSearch;
+            li.hidden = !showItem;
+            if (showItem) groupVisible++;
           });
 
-          section.hidden = visibleInGroup === 0;
-
-          section.querySelector(".fs-heading span").textContent =
-            visibleInGroup + " species";
-
-          visibleTotal += visibleInGroup;
+          section.hidden = groupVisible === 0;
+          section.querySelector(".fs-heading span").textContent = groupVisible + " species";
+          totalVisible += groupVisible;
         });
 
         document.getElementById("fs-count").textContent =
-          "Showing " + visibleTotal + " of " +
-          allSpecies.length + " species";
-
-        document.getElementById("fs-no-results").hidden =
-          visibleTotal !== 0;
+          "Showing " + totalVisible + " of " + allSpecies.length + " forage species";
+        document.getElementById("fs-no-results").hidden = totalVisible !== 0;
       }
 
-      document.getElementById("fs-search")
-        .addEventListener("input", filterSpecies);
+      document.getElementById("fs-search").addEventListener("input", updateDirectoryFilter);
 
-      filterSpecies();
+      document.querySelectorAll(".fs-filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".fs-filter-btn").forEach(function (b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+          activeCategory = btn.dataset.filter;
+          updateDirectoryFilter();
+        });
+      });
+
+      updateDirectoryFilter();
     }
   </script>
 </body>
