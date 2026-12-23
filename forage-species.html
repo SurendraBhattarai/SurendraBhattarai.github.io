@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Forage Species | ForAgLab | University of Wyoming</title>
+  <title>Forage Species | Forage Agronomy Lab | University of Wyoming</title>
 
   <meta
     name="description"
@@ -481,7 +481,7 @@
         <p class="fs-eyebrow">ForAgLab · University of Wyoming</p>
         <h1>Forage Species</h1>
         <p class="fs-lead">
-          Explore cool-season perennial grasses, warm-season perennial grasses, and forage legumes.
+          Explore forage grasses and legumes.
           Click any species name to view its characteristics, adaptation, and establishment information.
         </p>
       </header>
@@ -492,7 +492,7 @@
           <input
             id="fs-search"
             type="search"
-            placeholder="e.g., Smooth Bromegrass, Bromus inermis, Alfalfa..."
+            placeholder="e.g., Alfalfa..."
             autocomplete="off"
           >
         </div>
@@ -596,7 +596,7 @@
       },
       {
         id: "cool-season-grasses",
-        title: "Cool Season Perennial Grasses",
+        title: "Cool Season Grasses",
         defaultSeason: "Cool-season",
         names: [
           "Alpine Timothy",
@@ -629,7 +629,7 @@
       },
       {
         id: "warm-season-grasses",
-        title: "Warm Season Perennial Grasses",
+        title: "Warm Season Grasses",
         defaultSeason: "Warm-season",
         names: [
           "Alkali Sacaton",
@@ -749,13 +749,8 @@
           photoContainer.innerHTML =
             '<div class="fs-photo-card">' +
             '<div class="fs-photo-placeholder">' +
-            "<strong>Photograph Coming Soon</strong><br>" +
-            "Field and botanical identification photos for " + item.name + " will be displayed here." +
-            "</div>" +
-            '<div class="fs-photo-caption">Add images in <code>speciesProfiles["' +
-            item.name +
-            '"].photos</code></div>' +
-            "</div>";
+            "Photograph coming soon" +
+            "</div></div>";
         }
       } else {
         document.getElementById("fs-profile-title").textContent = "Species Not Found";
